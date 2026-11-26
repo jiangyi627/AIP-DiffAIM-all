@@ -1,0 +1,14 @@
+﻿*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.tar.gz
+*.zip
+dataset_*/
+results_*/
+*.jpg
+*.png
+*.jpeg
+__pycache__/
+*.pyc

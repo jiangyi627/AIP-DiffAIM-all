@@ -1,3 +1,5 @@
+import json
+import math
 import os
 import torch
 import torch.nn.functional as F
@@ -12,10 +14,29 @@ from utils.attack_utils import get_fr_model, compute_weighted_score
 from utils.dataset import ImagePairDataset
 from utils.inversion_utils import encode_image, encode_text, ddpm_inversion, decode_image, inversion_reverse_one_step
 from utils.attentionControl import AttentionStore, register_attention_control
+from utils.proxy_channels import T1_Clean, T2_LightPurifyBPDA, T3_HeavyPurifyBPDA, T4_GeomJpegSTE
+from utils.saddle_game import (
+    FixedShareMWU,
+    compute_branch_utility_and_grad,
+    one_way_lpips_project,
+    pcgrad_aggregate,
+    precompute_fr_anchors,
+)
 
 
 def main():
     args = get_args()
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+
+    if args.log_q_path:
+        log_dir = os.path.dirname(os.path.abspath(args.log_q_path))
+        if log_dir:
+            os.makedirs(log_dir, exist_ok=True)
+        with open(args.log_q_path, "w", encoding="utf-8"):
+            pass
+
     device = f"cuda:{args.device_id}"
 
     # Load models
@@ -23,6 +44,9 @@ def main():
     ldm.scheduler = DDIMScheduler.from_config(args.ldm_id, subfolder="scheduler", local_files_only=True)
     ldm.scheduler.set_timesteps(args.num_diffusion_steps)
     ldm.unet.sample_size = 32 if args.image_size == 256 else 64  # adjust for 256x256 or 512x512 images
+    ldm.unet.requires_grad_(False)
+    ldm.vae.requires_grad_(False)
+    ldm.text_encoder.requires_grad_(False)
 
     fr_model_dict = {
         'IR152': get_fr_model('IR152', device),
@@ -51,6 +75,15 @@ def main():
 
         print(f"Processing image {i+1}/{len(dataloader)}: {src_name[0]}")
 
+        torch.manual_seed(args.seed + i)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(args.seed + i)
+
+        if args.mode != "diffaim":
+            fr_anchors = precompute_fr_anchors(surrogate_models, src_img, tgt_img)
+            mwu = FixedShareMWU(M=4, eta_q=args.eta_q, gamma=args.gamma_fs, device=device)
+            global_step_s = 0
+
         # DDPM inversion
         x0 = encode_image(ldm, src_img)
         xt, zs_all, xts_all = ddpm_inversion(ldm, x0, args.eta, cfg_scale=args.cfg_src, prog_bar=True,
@@ -69,11 +102,21 @@ def main():
         weights = torch.tensor(weights_list, device=device)
 
         # Setup attention controller
+        if hasattr(ldm.unet, "down_blocks") and len(ldm.unet.down_blocks) > 0:
+            ldm.unet.down_blocks[-1]._forward_hooks.clear()
         controller = AttentionStore()
         register_attention_control(ldm, controller)
 
         text_embedding = None
         uncond_embedding = encode_text(ldm, "")
+
+        if args.mode != "diffaim":
+            proxy_branches = [
+                T1_Clean(),
+                T2_LightPurifyBPDA(ldm, uncond_embedding=uncond_embedding, controller=controller),
+                T3_HeavyPurifyBPDA(ldm, uncond_embedding=uncond_embedding, controller=controller),
+                T4_GeomJpegSTE(),
+            ]
 
         for _, t in enumerate(op):
             idx = (ldm.scheduler.num_inference_steps - t_to_idx[int(t)] - (ldm.scheduler.num_inference_steps - zs.shape[0] + 1))
@@ -86,7 +129,7 @@ def main():
                                              controller)
             xtm1_ori = out["xtm1"].detach()
 
-            for _ in range(args.steps):
+            for step_k in range(args.steps):
                 controller.reset()
                 controller.loss = 0
 
@@ -95,36 +138,164 @@ def main():
                 out = inversion_reverse_one_step(ldm, xt_latents, t, zs[idx], uncond_embedding, text_embedding, args.cfg_tar,
                                                  args.eta, controller, requires_grad=True)
                 pred_x0 = out["pred_x0"]
-                img = ldm.vae.decode(1 / 0.18215 * pred_x0).sample
 
-                # Identity Convergence
-                id_loss, weights = compute_weighted_score(surrogate_models, img, src_img, tgt_img, weights, diversity=5)
+                if args.mode == "diffaim":
+                    img = ldm.vae.decode(1 / 0.18215 * pred_x0).sample
 
-                # Semantic Divergence
-                middle_feature = controller.middle_feature
-                middle_feature = middle_feature.reshape(middle_feature.shape[0], middle_feature.shape[1], -1)
-                semantic_loss = 1 - F.cosine_similarity(middle_feature[0], middle_feature[1]).mean()
+                    # Identity Convergence
+                    id_loss, weights = compute_weighted_score(surrogate_models, img, src_img, tgt_img, weights, diversity=5)
 
-                #  Structural Preservation
-                structural_loss = controller.loss
+                    # Semantic Divergence
+                    middle_feature = controller.middle_feature
+                    middle_feature = middle_feature.reshape(middle_feature.shape[0], middle_feature.shape[1], -1)
+                    semantic_loss = 1 - F.cosine_similarity(middle_feature[0], middle_feature[1]).mean()
 
-                # LPIPS Loss
-                lpips_loss = LPIPSloss(img, src_img)
-                lpips_loss = max(torch.tensor(0), lpips_loss - args.lpips_eps)
+                    # Structural Preservation
+                    structural_loss = controller.loss
 
-                op.set_postfix(
-                    id_score=id_loss.item(),
-                    semantic_loss=semantic_loss.item(),
-                    structural_loss=structural_loss.item(),
-                    lpips_loss=lpips_loss.item(),
-                )
+                    # LPIPS Loss
+                    lpips_loss = LPIPSloss(img, src_img)
+                    lpips_loss = max(torch.tensor(0), lpips_loss - args.lpips_eps)
 
-                loss = 10 + id_loss * args.id_loss_weight \
-                    + semantic_loss * args.semantic_loss_weight \
-                    - structural_loss * args.structural_loss_weight \
-                        - lpips_loss * args.lpips_loss_weight
+                    op.set_postfix(
+                        id_score=id_loss.item(),
+                        semantic_loss=semantic_loss.item(),
+                        structural_loss=structural_loss.item(),
+                        lpips_loss=lpips_loss.item(),
+                    )
 
-                xt_adv.grad = torch.autograd.grad(loss, xt_adv)[0]
+                    loss = 10 + id_loss * args.id_loss_weight \
+                        + semantic_loss * args.semantic_loss_weight \
+                        - structural_loss * args.structural_loss_weight \
+                            - lpips_loss * args.lpips_loss_weight
+
+                    xt_adv.grad = torch.autograd.grad(loss, xt_adv)[0]
+                else:
+                    global_step_s += 1
+                    img = ldm.vae.decode(1 / 0.18215 * pred_x0).sample.clamp(-1.0, 1.0)
+                    img_leaf = img.detach().requires_grad_(True)
+
+                    # Semantic Divergence
+                    middle_feature = controller.middle_feature
+                    middle_feature = middle_feature.reshape(middle_feature.shape[0], middle_feature.shape[1], -1)
+                    semantic_loss = 1 - F.cosine_similarity(middle_feature[0], middle_feature[1]).mean()
+
+                    # Structural Preservation
+                    structural_loss = controller.loss
+
+                    if args.mode.startswith("pure_t"):
+                        branch_idx = int(args.mode[-1]) - 1
+                        ell_m, g_m = compute_branch_utility_and_grad(
+                            img_leaf,
+                            proxy_branches[branch_idx],
+                            surrogate_models,
+                            fr_anchors,
+                            lambda_src=args.lambda_src,
+                            tau_tgt=args.tau_tgt,
+                            tau_src=args.tau_src,
+                        )
+                        g_atk = g_m
+                        q_list = [1.0 if m == branch_idx else 0.0 for m in range(4)]
+                        q_entropy = 0.0
+                        ell_vals = [float(ell_m.item()) if m == branch_idx else None for m in range(4)]
+                        g_img, lpips_hinge = one_way_lpips_project(
+                            g_atk,
+                            img_leaf,
+                            src_img,
+                            LPIPSloss,
+                            lpips_eps=args.lpips_eps,
+                            id_weight=args.id_loss_weight,
+                            lpips_weight=args.lpips_loss_weight,
+                            eps=1e-8,
+                            enable_projection=True,
+                            return_stats=True,
+                        )
+                        id_score_display = float(ell_m.item())
+                    else:
+                        ell_tensors = []
+                        grads = []
+                        for branch_fn in proxy_branches:
+                            ell_m, g_m = compute_branch_utility_and_grad(
+                                img_leaf,
+                                branch_fn,
+                                surrogate_models,
+                                fr_anchors,
+                                lambda_src=args.lambda_src,
+                                tau_tgt=args.tau_tgt,
+                                tau_src=args.tau_src,
+                            )
+                            ell_tensors.append(ell_m)
+                            grads.append(g_m)
+
+                        ell_vals = [float(v.item()) for v in ell_tensors]
+
+                        if args.mode == "static_all":
+                            q_cur = torch.full((4,), 0.25, device=device, dtype=grads[0].dtype)
+                            g_atk = sum(q_cur[m] * grads[m] for m in range(4))
+                            q_list = [0.25, 0.25, 0.25, 0.25]
+                            q_entropy = float(math.log(4.0))
+                            g_img, lpips_hinge = one_way_lpips_project(
+                                g_atk,
+                                img_leaf,
+                                src_img,
+                                LPIPSloss,
+                                lpips_eps=args.lpips_eps,
+                                id_weight=args.id_loss_weight,
+                                lpips_weight=args.lpips_loss_weight,
+                                eps=1e-8,
+                                enable_projection=False,
+                                return_stats=True,
+                            )
+                            id_score_display = float(sum(ell_vals) / 4.0)
+                        else:
+                            q_cur = mwu.update(ell_tensors)
+                            perm_seed = args.seed + i * 1000 + global_step_s
+                            g_atk = pcgrad_aggregate(grads, q_cur, perm_seed=perm_seed, eps=1e-8)
+                            q_list = [float(x) for x in q_cur.detach().cpu().tolist()]
+                            q_entropy = mwu.entropy()
+                            g_img, lpips_hinge = one_way_lpips_project(
+                                g_atk,
+                                img_leaf,
+                                src_img,
+                                LPIPSloss,
+                                lpips_eps=args.lpips_eps,
+                                id_weight=args.id_loss_weight,
+                                lpips_weight=args.lpips_loss_weight,
+                                eps=1e-8,
+                                enable_projection=True,
+                                return_stats=True,
+                            )
+                            id_score_display = float(sum(q_list[m] * ell_vals[m] for m in range(4)))
+
+                    struct_val = structural_loss.item() if isinstance(structural_loss, torch.Tensor) else float(structural_loss)
+                    op.set_postfix(
+                        id_score=id_score_display,
+                        semantic_loss=semantic_loss.item(),
+                        structural_loss=struct_val,
+                        lpips_loss=lpips_hinge,
+                    )
+
+                    J_latent = (
+                        (img * g_img.detach()).sum()
+                        + semantic_loss * args.semantic_loss_weight
+                        - structural_loss * args.structural_loss_weight
+                    )
+                    xt_adv.grad = torch.autograd.grad(J_latent, xt_adv)[0]
+
+                    if args.log_q_path:
+                        log_record = {
+                            "img_idx": i,
+                            "src_name": src_name[0],
+                            "mode": args.mode,
+                            "step_s": global_step_s,
+                            "timestep": int(t.item()) if isinstance(t, torch.Tensor) else int(t),
+                            "inner_step": step_k,
+                            "q": q_list,
+                            "entropy": q_entropy,
+                            "utilities": ell_vals,
+                        }
+                        with open(args.log_q_path, "a", encoding="utf-8") as log_f:
+                            log_f.write(json.dumps(log_record) + "\n")
 
                 xt_adv = xt_adv + xt_adv.grad * args.step_size
                 noise = (xt_adv - xt_ori).clamp(-args.eps, args.eps)

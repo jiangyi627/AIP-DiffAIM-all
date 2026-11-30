@@ -1,7 +1,7 @@
 ﻿import argparse
 
 
-def get_args():
+def get_args(argv=None):
     parser = argparse.ArgumentParser()
 
     # Device and model settings
@@ -33,7 +33,23 @@ def get_args():
     parser.add_argument("--lpips_loss_weight", type=float, default=8, help="Lpips loss weight")
     parser.add_argument("--lpips_eps", type=float, default=0.01, help="Lpips loss epsilon")
 
+    # SaddleGame-DiffAIM settings
+    parser.add_argument(
+        "--mode",
+        type=str,
+        default="diffaim",
+        choices=["diffaim", "pure_t1", "pure_t2", "pure_t3", "pure_t4", "static_all", "saddlegame"],
+        help="Optimization mode",
+    )
+    parser.add_argument("--lambda_src", type=float, default=1.5, help="Source anti-rebound weight")
+    parser.add_argument("--tau_tgt", type=float, default=0.75, help="Target upper saturation margin")
+    parser.add_argument("--tau_src", type=float, default=-0.05, help="Source lower saturation margin")
+    parser.add_argument("--eta_q", type=float, default=0.10, help="Fixed-Share MWU step size")
+    parser.add_argument("--gamma_fs", type=float, default=0.05, help="Fixed-Share mixing rate")
+    parser.add_argument("--seed", type=int, default=42, help="Base random seed")
+    parser.add_argument("--log_q_path", type=str, default="", help="Optional JSONL path for dual weights and utilities")
+
     # Output settings
     parser.add_argument("--save", default="results", help="Image save path")
 
-    return parser.parse_args()
+    return parser.parse_args(argv)

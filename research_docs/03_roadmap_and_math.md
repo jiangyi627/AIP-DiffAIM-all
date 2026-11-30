@@ -17,23 +17,24 @@
 
 ## 一、ARS 苏格拉底定稿洞察集（INSIGHT Collection）
 
-### 1.1 作者原话核心贡献母本 `[INSIGHT: contribution_claim]`
-> *(以下内容严格保留作者第 4 轮确认原话，作为 ICME 2027 Introduction 贡献段与中文大创申报书“项目创新点”的唯一母本)*
+### 1.1 核心贡献母本 `[INSIGHT: contribution_claim]`（扩散主轴 · 问题驱动定稿版）
+> *(以下内容锚定“免训练扩散隐私保护”主路线，完全面向客观科学问题与内在优化矛盾立论，作为 ICME 2027 Introduction 贡献段与中文大创申报书“项目创新点”的唯一母本)*
 >
-> 1. **抽走这篇论文后，现有文献会缺掉什么？**
->    现有扩散式人脸隐私保护文献在“流形净化下的真实隐私泄露机理”与“扩散内生博弈防御范式”上同时存在缺口：一方面，过往工作大多仅在像素级滤波下汇报冒充率（ISR），掩盖了扩散净化触发的“ISR 虚高、源身份强烈回弹导致 DSR 雪崩”的非对称失效；另一方面，现有博弈论隐私保护仍停留在离线黑盒抽签套壳（如 ICCV 2017 AIP），缺乏在逆扩散轨迹内部、以单次大模型反传代价动态消解跨反制梯度冲突并给出单图确定性最坏情况保护的在线鞍点引导框架。
+> 1. **抽走这篇论文后，领域对核心问题的认知与解决会缺掉什么？**
+>    - **失效机理维度（为什么高保真扩散保护在流形净化下会失守？）**：免训练扩散隐私保护为维持高视觉自然度，其逆去噪轨迹受反演潜码与结构先验强力锚定于**源身份流形吸引域**内。这一内在物理约束使未净化域优化出的源身份抵消高度依赖脆弱的流形外分量；一旦经外部流形净化拉回自然人脸流形，目标特征虽部分留存（制造冒充率 ISR 虚高假象），源身份特征却顺着吸引域剧烈回弹，引发去识别率（DSR）非对称崩塌。抽走本文，领域将继续被像素滤波下的高 ISR 掩盖这一真实身份泄露风险。
+>    - **逆扩散优化维度（如何在紧迭代与单次大模型反传预算下守住多反制最坏底线？）**：要在不重训扩散主干、不牺牲面部感知保真且仅容许单次 UNet+VAE 反传的严苛约束下，把源身份推离真正压入抗净化的流形持续特征，逆扩散引导必须在每步极短内循环中同时应对未知强度的流形净化与几何有损退化。然而异构退化信道之间、以及隐私引导与强感知约束之间存在严重的收敛失衡与梯度互消。抽走本文，免训练扩散保护将缺乏一种在解码像素截面上动态聚焦最薄弱反制瓶颈、正交消解跨信道与感知梯度冲突以保障单图最坏情况隐私的引导机制。
 > 2. **发表后，研究者与实践者会做出什么不同的决策？**
->    - **评测范式转向**：人脸隐私保护评测将不再只看 Clean/JPEG 下的单一 ISR，而必须把“异构扩散净化下的去识别率（DSR）与双达标率（含宽松 FAR=0.1）”纳入必测基准，避免被虚假高 ISR 误导。
->    - **算法设计转向**：研究者与工程实践者在面对未知预处理/净化管线时，将从脆弱的静态多变换均权（`/All`）或高方差离线策略抽签，转向在解码像素截面结合在线无悔对手更新（Fixed-Share KL-MWU）与跨信道梯度冲突投影（PCGrad），在不增加大模型反传与显存开销的前提下实现单图确定性鲁棒保护。
+>    - **评测准则转向**：评估扩散式人脸隐私保护时，不再以 Clean 或常规像素滤波下的单一冒充率（ISR）论英雄，而是将**流形净化下的源身份抗回弹能力（DSR）与双达标率（ISR ∧ DSR，覆盖多 FAR 阈值）**确立为核心必测基准。
+>    - **扩散引导设计转向**：面对未知图像净化与有损传输管线时，不再依赖易被简单信道劫持且与感知损失互消的静态多变换加权，而是转向在逆扩散解码截面联合**在线瓶颈权重自适应与跨信道/单向感知梯度冲突消解**，在不增加扩散骨干反传与显存开销的前提下实现单图鲁棒隐私保护。
 
 ### 1.2 全流程锁定核心洞察清单
 * **`[INSIGHT: thesis_statement]`（核心论点与源码病因校准）**：核查 `DiffAIM/utils/attack_utils.py` 第 97 行证实，官方代码实际已包含未净化域源身份推离项（`score = target_sim - source_sim + 1`），但 `N=76` 实测仍在流形净化下发生 DSR 雪崩（黑盒 `IR152` 在 `FAR=0.01` 下 DSR 从 `80.26%` 跌至 `50.00% @ s=0.15` 与 `26.32% @ s=0.35`，`FAR=0.1` 下跌至 `9.21%`）。根本病因在于：逆扩散轨迹受精确反演潜码 $(x_{1:T}, z_{1:T})$、自注意力结构损失与高权重 Hinge-LPIPS（权重 `8.0`）锚定，天然处于源身份 $x_{\text{src}}$ 的流形吸引域内；仅在未净化域压制源相似度会走捷径依赖流形外脆弱纹理分量，一旦外部流形净化器投影回自然人脸流形即触发源特征剧烈回弹（`cos(x', src)` 从 `0.0679` 反弹至 `0.2297 > cos(x', tgt)=0.2193`）。在每步仅 $N_a=10$ 次迭代的紧预算下，唯有跨异构反制代理的单图在线鞍点博弈与梯度冲突消解，才能迫使源推离沉入流形持续特征。
 * **`[INSIGHT: theoretical_boundary]`（三条理论声称安全红线）**：
   1. **原始侧（保护者 $\hat{x}_t$）**：承认潜空间与深度 FR 特征空间的非凸性，严格定性为**非凸-凹在线鞍点引导轨迹（Non-convex–Concave Online Saddle-Point Guided Trajectory）**，绝不越界宣称收敛至全局纳什均衡；
   2. **对偶侧（虚拟识别器 $q \in \Delta^M$）**：利用 $\langle q, \ell \rangle$ 关于 $q$ 的严格线性性，采用跨 40 个活跃逆去噪步热启动的 **Fixed-Share KL-MWU（$K=400, \gamma=0.05$）**，严格导出适配逆扩散非平稳噪声漂移的**对偶切换/动态无悔保证（Dual Switching No-Regret Guarantee）**，并对比证伪原版无记忆 Softmax 的 $\Omega(1)$ 常数遗憾缺口；
-  3. **泛化侧（未知真实净化器）**：对架构异构的 SD v1.5 Img2Img、DiffPure 与两阶段 FacePurifier，严格表述为**由异构中尺度代理族支撑的经验最坏情况隐私表现（Empirical Worst-Case Privacy Performance）**，不宣称对任意未知变换具无条件数学下界。
-* **`[INSIGHT: dual_margin_objective]`（双端饱和裕度与滞留图修复）**：采用 GAMAN 式非对称双端截断（$\tau_{\text{tgt}}=0.65, \tau_{\text{src}}=-0.05, \lambda_{\text{src}}=1.5$），阻断易攻破代理模型（如原版中 `cos(src)` 已被推至 `-0.3791` 的 `FaceNet`）抢占梯度预算，将梯度集中供给未达标模型（如 `MobileFace`）与反弹分支，同时将 $\ell_m$ 严格限制在紧致区间 $[-2.5, 0.725]$ 内；分支内代理软权重强制 `.detach()`，修复原版 `attack_utils.py` 跨步滞留计算图隐患。
-* **`[INSIGHT: multiscale_proxy_operators]`（跨越池化尺度陷阱与反传对齐）**：针对 FR 输入层 `AdaptiveAvgPool2d((112, 112))` 吞没 `512×512` 细粒度像素滤波的物理机制，$\mathcal{T}_2/\mathcal{T}_3$ 在 `64~128` 中尺度瓶颈构建纯 GPU 张量保边双边滤波与两阶段 TV+YCbCr 去噪代理（`no_grad` 前向 + 恒等 BPDA 直通）；$\mathcal{T}_4$ 采用中心偏置随机裁剪（`scale ~ U[0.85, 0.95]`，保留 `F.interpolate` 精确空间转置雅可比，严禁套用错位恒等 BPDA）串联可微 JPEG（仅对 DCT `round()` 用 STE）；同时取消原版 `diversity=5` 循环，单步 FR 前向由 15 次降至 12 次。
+  3. **泛化侧（未知真实净化器）**：对架构异构的 SD v1.5 Img2Img、DiffPure 与两阶段 FacePurifier，严格表述为**由异构轻量单步潜空间与像素代理族支撑的经验最坏情况隐私表现（Empirical Worst-Case Privacy Performance）**，不宣称对任意未知变换具无条件数学下界。
+* **`[INSIGHT: dual_margin_objective]`（双端饱和裕度与滞留图修复）**：采用 GAMAN 式非对称双端截断（$\tau_{\text{tgt}}=0.75, \tau_{\text{src}}=-0.05, \lambda_{\text{src}}=1.5$），阻断易攻破代理模型（如原版中 `cos(src)` 已被推至 `-0.3791` 的 `FaceNet`）抢占梯度预算，将梯度集中供给未达标模型（如 `MobileFace`）与反弹分支，同时将 $\ell_m$ 严格限制在紧致区间 $[-2.500, +0.825]$ 内；分支内代理软权重强制 `.detach()`，修复原版 `attack_utils.py` 跨步滞留计算图隐患。
+* **`[INSIGHT: multiscale_proxy_operators]`（跨越池化尺度陷阱与反传对齐）**：$\mathcal{T}_1$ 保留原版轻量 `input_diversity` 并取消 `diversity=5` 重复循环；$\mathcal{T}_2/\mathcal{T}_3$ 复用常驻 `ldm.vae` 与 `ldm.unet`（临时绕过 `AttentionStore` Hook），在 `t ∈ [50, 75]` / `[100, 150]` 执行单步潜空间去噪（`no_grad` 前向 + 恒等 BPDA 直通）；$\mathcal{T}_4$ 保持中心偏置裁剪精确雅可比 + 可微 JPEG STE。
 * **`[INSIGHT: single_vjp_code_contract]`（单次 VJP 反传与工程防错）**：循环外预缓存源/目标代理特征（单图省去 2,400 次冗余 FR 前向），在 `img_leaf` 截面逐分支 `retain_graph=False` 独立求导、固定种子随机序 PCGrad（分母加 $\varepsilon=10^{-8}$ 防饱和零梯度除零）、`lpips_eps=0.01` 死区感知单向半空间投影后，以单次 VJP 融合反传穿透 `vae.decode` 与 `ldm.unet`，严格对齐原版梯度上升符号（`+2.0 * semantic_loss - 0.1 * structural_loss`），24G 单卡全 `fp32` 安全运行。
 * **`[INSIGHT: go_nogo_and_dual_deadline]`（配对止损与双死线解耦）**：12 月 2 日验证严格锁定 `00000`–`00029` 配对子集，优先零成本重算 `DiffAIM_30` 五列精确基线；同时考核 DSR、双达标率（ISR ∧ DSR）、`s=0.35` 特征反超扭转与 5×7 矩阵最坏列严格占优；12.15 大创与 12.30 ICME 按数据集批次与重型外部反制严格解耦。
 
@@ -57,11 +58,11 @@
 
 | 邻近代表作 | 核心机制 | 本文明确差异化切割口径 |
 | :--- | :--- | :--- |
-| **AIP** (Oh et al., ICCV 2017) | 前扩散时代像素噪声与反制策略离线支付矩阵 + 混合纳什均衡抽签 | 离线混合均衡仅保证跨样本期望有效，社交平台确定性净化下抽中偏科纯策略即导致单图泄露；本文前移至逆扩散轨迹内部求解单图确定性最坏情况保护，并将离线 LP 均衡 $v^*$ 作为表 1 强基线正面击败。 |
-| **DiffAIM** (Wang et al., ACM MM 2025) | Edit-Friendly DDPM 反演 + 截断步内循环引导 + 无记忆代理 Softmax 加权 | 揭示其在流形净化下的 DSR 非对称崩塌机理；将无记忆代理打分升级为跨反制信道的跨步 Fixed-Share KL-MWU 在线鞍点博弈，引入双端裕度抗回弹效用、像素截面 PCGrad 与单向感知投影。 |
-| **WDP** (Salar et al., CVPR 2025) | 微调无条件文本嵌入以削弱扩散生成期**内部**去噪衰减 | WDP 聚焦生成期内部扰动保持；本文解决出图后**未知外部流形净化器与复合有损信道**导致的源身份回弹，且生成期代理完全脱离 SD 架构。 |
-| **DiffPrivate** (Le & Carlsson, PoPETs 2025) / **MIRAGE** (ECCV 2026) | DiffAE 潜码编辑伴生抗 DiffPure / 非扩散前馈网络 DWT 频域抗 JPEG | 本文完全不涉及小波频域解耦，首次在免训练逆扩散引导中建立带切换无悔保证的多反制鞍点动力学与跨信道梯度冲突消解机制。 |
-| **Wang et al.** (NeurIPS 2021) + **PCGrad** (Yu et al., NeurIPS 2020) | 像素域 $L_p$ 多变换单纯形极小极大攻击；多任务梯度冲突投影 | 显式引用并切割：本文将其拓展至受强感知与结构锚定的非凸潜扩散逆轨迹，提出 **VAE 解码叶节点 `img_leaf` 单次 VJP 反传拆分**、**跨步 Fixed-Share 非平稳适配** 与 **死区感知单向 Hinge-LPIPS 半空间投影**。 |
+| **DiffAIM** (Wang et al., ACM MM 2025) | Edit-Friendly DDPM 反演 + 截断步内循环引导 + 无记忆代理 Softmax 加权 | **主赛道直接底座**：揭示其强反演锚定在流形净化下诱发的 DSR 非对称崩塌机理；在 `img_leaf` 解码截面建立跨反制在线瓶颈追踪、双端裕度抗回弹效用与跨信道/单向感知梯度消解机制。 |
+| **WDP** (Salar et al., CVPR 2025) | 微调无条件文本嵌入以削弱扩散生成期**内部**去噪衰减 | WDP 聚焦扩散生成期内部扰动保持；本文解决出图后**未知外部流形净化器与复合有损信道**诱发的源身份回弹，采用极轻量单步潜空间代理（无多步采样与重训），并在评测阶段通过完全异构的 DiffPure / FacePurifier 验证跨架构泛化。 |
+| **DiffPrivate** (Le & Carlsson, PoPETs 2025) / **MIRAGE** (ECCV 2026) | DiffAE 潜码编辑伴生抗 DiffPure / 非扩散前馈网络 DWT 频域抗 JPEG | 本文不依赖重训编码器或小波频域解耦，在免训练逆扩散引导内部直接消解多强度流形净化与几何压缩的梯度拮抗。 |
+| **Wang et al.** (NeurIPS 2021) + **PCGrad** (Yu et al., NeurIPS 2020) | 像素域 $L_p$ 多变换单纯形极小极大攻击；多任务梯度冲突投影 | **优化方法溯源切割**：将其从无结构锚定的像素 $L_p$ 域拓展至受强感知与自注意力锚定的非凸潜扩散逆轨迹，提出 **VAE 叶节点单次 VJP 反传拆分**、**跨步 Fixed-Share 非平稳适配** 与 **死区感知单向 Hinge-LPIPS 半空间投影**。 |
+| **AIP** (Oh et al., ICCV 2017) | 早期像素噪声与反制策略的离线支付矩阵混合均衡求解 | **早年跨样本期望基线**：仅在 Related Work 末段与表 1 离线均衡基线 $v^*$ 中简要对照，指出跨样本随机抽签无法阻止确定性净化下的单图源身份回弹，绝不将其作为立项主靶。 |
 
 ---
 
@@ -69,8 +70,8 @@
 
 设总扩散步数为 $T = 100$，跳过前 `skip = 60` 步，仅在后期身份敏感截断区间 $t \in \mathcal{T}_{\text{trunc}}$（共 $T_{\text{act}} = 40$ 个活跃逆去噪步）执行对抗引导，每个时间步包含 $N_a = 10$ 次内循环迭代。定义全局在线博弈步指标 $s \in \{1, 2, \dots, K\}$，$K = T_{\text{act}} \times N_a = 400$。
 
-在第 $t$ 步第 $k$ 次内迭代（对应全局步 $s$），由当前潜变量 $\hat{x}_t^{(k)}$ 经单次 U-Net 前向预测干净潜码 $\hat{x}_0^{t,(k)}$，再经 VAE 解码器 $\mathcal{D}$ 得到像素空间预测图（值域严格为 $[-1, 1]$）：
-$$I_t^{(k)} = \mathcal{D}\!\left(\frac{1}{0.18215}\,\hat{x}_0^{t,(k)}\right) \in [-1, 1]^{1 \times 3 \times H \times W}, \qquad H = W = 512$$
+在第 $t$ 步第 $k$ 次内迭代（对应全局步 $s$），由当前潜变量 $\hat{x}_t^{(k)}$ 经单次 U-Net 前向预测干净潜码 $\hat{x}_0^{t,(k)}$，再经 VAE 解码器 $\mathcal{D}$ 得到像素空间预测图（注意：原版 `vae.decode` 输出未做范围裁剪，构造 `img_leaf` 或送入各分支前必须显式执行 `.clamp(-1.0, 1.0)`，确保值域严格为 $[-1, 1]$）：
+$$I_t^{(k)} = \operatorname{clamp}_{[-1, 1]}\!\left(\mathcal{D}\!\left(\frac{1}{0.18215}\,\hat{x}_0^{t,(k)}\right)\right) \in [-1, 1]^{1 \times 3 \times H \times W}, \qquad H = W = 512$$
 定义计算图剥离像素叶节点 $I_{\text{leaf}} = \operatorname{sg}\!\big(I_t^{(k)}\big)$（开启梯度追踪 `requires_grad=True`），其中 $\operatorname{sg}(\cdot)$ 表示停止梯度算子（PyTorch `.detach()`）。
 
 ### 3.1 非对称双端饱和裕度分支效用 $\ell_m(I_{\text{leaf}})$
@@ -82,28 +83,27 @@ $$\ell_m\!\left(I_{\text{leaf}}\right) = \sum_{i=1}^{N_{\text{sur}}} w_{m,i}^{(s
 
 * **锁定超参数与代理权重分离**：
   * 源身份抗回弹推离权重：$\lambda_{\text{src}} = 1.5$（30 图验证预留微调集合 $\{1.2, 1.5\}$）；
-  * 目标上饱和裕度：$\tau_{\text{tgt}} = 0.65$（防止过度拉近目标引发五官伪影）；
+  * 目标上饱和裕度：$\tau_{\text{tgt}} = 0.75$（防止过度拉近目标引发五官伪影）；
   * 源身份下饱和裕度：$\tau_{\text{src}} = -0.05$（低于全部 4 个 FR 模型在 `FAR=0.1` 下的阈值 `0.0946~0.2566` 且保有 $>0.14$ 安全缓冲；一旦压过 `-0.05` 即释放梯度预算给尚未达标的代理与分支）；
   * 分支内代理软权重（带强制停止梯度，修复原版跨步计算图滞留）：
     $$s_{m,i}^{\text{raw}} = \operatorname{sg}\!\big(c_{m,i}^{\text{tgt}} - c_{m,i}^{\text{src}} + 1\big), \qquad w_{m,i}^{(s)} = \operatorname{sg}\!\left(\frac{\exp\!\big(1 - s_{m,i}^{\text{raw}}\big)}{\sum_{j=1}^{N_{\text{sur}}} \exp\!\big(1 - s_{m,j}^{\text{raw}}\big)}\right)$$
 * **严格有界性**：因 $c_{m,i}^{\text{tgt}}, c_{m,i}^{\text{src}} \in [-1, 1]$ 且 $\sum_{i} w_{m,i}^{(s)} = 1$，对任意输入恒有：
-  $$\ell_m\!\left(I_{\text{leaf}}\right) \in \big[-(1 + \lambda_{\text{src}}),\, \tau_{\text{tgt}} - \lambda_{\text{src}}\tau_{\text{src}}\big] = [-2.500,\, +0.725], \qquad B \triangleq \sup |\ell_m| = 2.500$$
+  $$\ell_m\!\left(I_{\text{leaf}}\right) \in \big[-(1 + \lambda_{\text{src}}),\, \tau_{\text{tgt}} - \lambda_{\text{src}}\tau_{\text{src}}\big] = [-2.500,\, +0.825], \qquad B \triangleq \sup |\ell_m| = 2.500$$
 
 ### 3.2 $M=4$ 架构异构纯 GPU 张量反制代理族 $\mathcal{M}_{\text{proxy}}$
 
 所有分支算子严格遵循外部值域契约 $\mathcal{T}_m: [-1, 1]^{1\times 3\times 512\times 512} \to [-1, 1]^{1\times 3\times 512\times 512}$。凡内部涉及 `[0, 1]` 或 `[0, 255]` 空间的子算子，必须显式执行 `u = ((I + 1.0) * 0.5).clamp(0.0, 1.0)` 与输出还原 `I_out = (u_out * 2.0 - 1.0).clamp(-1.0, 1.0)`：
 
-1. **$\mathcal{T}_1$（Clean 锚点分支，精确恒等映射）**：
-   $$\mathcal{T}_1(I) = I$$
-   取消原版 `diversity=5` 随机噪声/缩放内循环，单步总 FR 前向次数由原版 $3 \times 5 = 15$ 次降至 $3 \times 4 = 12$ 次（降低 $20\%$）。
-2. **$\mathcal{T}_2$（轻度中尺度保边流形净化代理，对标 `s=0.15`，恒等 BPDA）**：
-   前向在 `torch.no_grad()` 下执行中尺度瓶颈保边去噪 $\mathcal{P}_{\text{light}}(I)$：双线性下采样至 $128 \times 128$ $\to$ 注入随机高斯噪声 $\epsilon_2 \sim \mathcal{N}(0, \sigma_2^2 \mathbf{I})$（$\sigma_2 \sim \mathcal{U}[0.04, 0.08]$，值域 `[-1, 1]` 并 `clamp`） $\to$ 纯张量展开式局部双边滤波（空间核 $7\times 7$，$\sigma_d = 2.0, \sigma_r = 0.15$，抹除面颊/额头脆弱流形外纹理并保留五官边缘） $\to$ 双三次上采样回 $512 \times 512$ 并 `clamp(-1, 1)`。反向采用恒等直通估计器（BPDA）：
+1. **$\mathcal{T}_1$（Clean 锚点分支，保留原版轻量 `input_diversity`）**：
+   $$\mathcal{T}_1(I) = \operatorname{InputDiversity}(I)$$
+   保留原版轻量 `input_diversity`（不再改为纯恒等映射），以守住 Clean 黑盒迁移率；同时取消原版 `diversity=5` 重复采样循环，单步总 FR 前向次数由原版 $3 \times 5 = 15$ 次降至 $3 \times 4 = 12$ 次（降低 $20\%$）。
+2. **$\mathcal{T}_2$（轻度流形净化代理，单步潜空间 UNet 去噪，精准对标 `SD s=0.15`，恒等 BPDA）**：
+   复用常驻 `ldm.vae` 与 `ldm.unet`（空提示、无 CFG），前向在 `torch.no_grad()` 下执行单步潜空间去噪 $\mathcal{P}_{\text{light}}(I)$：`vae.encode` 编码至潜空间 $\to$ 按 DDPM 调度器加噪至随机时间步 $t_{\text{proxy}} \sim \mathcal{U}[50, 75]$ $\to$ 单步 `unet` 预测噪声并一步还原 $\hat{x}_0$ $\to$ `vae.decode` 解码并显式 `clamp(-1, 1)`。反向采用恒等直通估计器（BPDA）：
    $$\mathcal{T}_2(I) = I + \operatorname{sg}\!\Big(\mathcal{P}_{\text{light}}(I) - I\Big)$$
-3. **$\mathcal{T}_3$（重度两阶段瓶颈与 TV+色度恢复代理，对标 `s=0.25~0.35` 与 FacePurifier，恒等 BPDA）**：
-   前向在 `torch.no_grad()` 下模拟两阶段恢复 $\mathcal{P}_{\text{heavy}}(I)$：
-   * *阶段一（潜空间尺度分辨率瓶颈）*：随机下采样至 $r \times r$（$r \sim \mathcal{U}\{64, 96\}$，对齐 SD `64×64` 潜空间瓶颈），注入强高斯噪声 $\sigma_3 \sim \mathcal{U}[0.10, 0.16]$ 并双三次上采样至 $128 \times 128$；
-   * *阶段二（非线性分段平滑与色彩重建）*：执行 5 步 GPU 向量化全变分（ROF/Chambolle TV，权重 $\lambda_{\text{tv}}=0.08$）近端去噪，随后转入 `[0, 1]` YCbCr 空间对 `Cb, Cr` 色度通道施加 $5\times 5$ 高斯平滑（直击两阶段 FacePurifier 色彩重建），转回 RGB 后双三次还原至 $512 \times 512$ 并 `clamp(-1, 1)`。反向采用恒等 BPDA：
+3. **$\mathcal{T}_3$（重度流形净化代理，单步潜空间 UNet 去噪，精准对标 `SD s=0.25~0.35`，恒等 BPDA）**：
+   与 $\mathcal{T}_2$ 同构（复用 `ldm.vae` 与 `ldm.unet`，空提示、无 CFG，`torch.no_grad()` 前向 + 恒等 BPDA 反向直通），将随机时间步采样区间调整为 $t_{\text{proxy}} \sim \mathcal{U}[100, 150]$，执行单步 `unet` 噪声预测、一步还原 $\hat{x}_0$ 与 `vae.decode` 后显式 `clamp(-1, 1)`：
    $$\mathcal{T}_3(I) = I + \operatorname{sg}\!\Big(\mathcal{P}_{\text{heavy}}(I) - I\Big)$$
+   > **强制工程约束**：在调用 `ldm.unet` 执行 $\mathcal{T}_2 / \mathcal{T}_3$ 前向时，**必须临时关闭/绕过 `AttentionStore` Hook**，严防污染主干的 `semantic_loss` 与 `structural_loss`。
 4. **$\mathcal{T}_4$（中心偏置几何重采样 + 可微强 JPEG 分支，精确几何雅可比 + 量化 STE）**：
    * *几何变换（保留解析雅可比）*：采样缩放率 $\alpha \sim \mathcal{U}[0.85, 0.95]$，裁剪窗口尺寸 $L = \lfloor \alpha \cdot 512 \rfloor$，中心偏置起点 $\Delta_y, \Delta_x$ 从截断中心区间 $[\lfloor 0.25(512-L)\rfloor,\, \lceil 0.75(512-L)\rceil]$ 采样以严防 $112 \times 112$ 人脸五官对齐崩溃，经 `F.interpolate(..., size=(512, 512), mode='bilinear', align_corners=False)` 重采样（**保留精确空间转置梯度，严禁使用恒等 BPDA**）；
    * *可微 JPEG（仅量化节点 STE）*：映射至 `[0, 255]` YCbCr $8 \times 8$ DCT 块，采样质量因子 $\text{QF} \sim \mathcal{U}[25, 50]$，对除以量化表后的系数 $z$ 施加直通舍入 $\hat{z} = z + \operatorname{sg}(\operatorname{round}(z) - z)$，经逆量化、IDCT 还原回 `[-1, 1]` 并 `clamp(-1, 1)`。
@@ -112,12 +112,13 @@ $$\ell_m\!\left(I_{\text{leaf}}\right) = \sum_{i=1}^{N_{\text{sur}}} w_{m,i}^{(s
 
 虚拟识别器在单纯形 $\Delta^M = \{q \in \mathbb{R}_+^M : \sum_{m=1}^M q_m = 1\}$ 上最小化保护者加权效用。仅在截断起点 $s=0$（即 $t = t_s, k=0$）初始化均匀分布 $q^{(0)} = (\frac{1}{M}, \dots, \frac{1}{M})$；对后续每一步 $s = 1, \dots, K$（跨时间步继承状态，不重置）：
 $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\!\big(\ell_m(I_{\text{leaf}}^{(s)})\big)\Big)}{\sum_{l=1}^{M} q_l^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\!\big(\ell_l(I_{\text{leaf}}^{(s)})\big)\Big)}, \qquad q_m^{(s)} = (1 - \gamma)\tilde{q}_m^{(s)} + \frac{\gamma}{M}$$
-* **锁定参数**：单纯形探索共享率 $\gamma = 0.05$（确保任意分支恒有 $q_m^{(s)} \ge \frac{\gamma}{M} = 0.0125$ 下界，适配逆扩散从高噪粗结构步向低噪细纹理步的非平稳瓶颈漂移）；默认对偶步长 $\eta_q = 2.0$（30 图验证强制记录每步 $q^{(s)}$ 与香农熵 $H(q^{(s)}) = -\sum_{m=1}^M q_m^{(s)} \ln q_m^{(s)}$，若过早单峰饱和则在 $\{0.5, 1.0, 2.0\}$ 内回调）。
+* **锁定参数**：单纯形探索共享率 $\gamma = 0.05$（确保任意分支恒有 $q_m^{(s)} \ge \frac{\gamma}{M} = 0.0125$ 下界，适配逆扩散从高噪粗结构步向低噪细纹理步的非平稳瓶颈漂移）；默认对偶步长 $\eta_q = 0.10$（防止 1 个时间步内塌缩成纯 $\mathcal{T}_3$；30 图验证强制记录每步 $q^{(s)}$ 与香农熵 $H(q^{(s)}) = -\sum_{m=1}^M q_m^{(s)} \ln q_m^{(s)}$，临界区微调网格为 $\eta_q \in \{0.05, 0.10, 0.20\}$）。
 
 > **Proposition 1（对偶侧非平稳切换无悔保证，供论文 Sec. 3.3 使用）**：
 > 设分支效用序列 $\{\ell^{(s)}\}_{s=1}^K$ 满足 $\|\ell^{(s)}\|_\infty \le B$（由式 3.1 严格保证 $B = 2.5$），无论原始侧潜变量序列 $\{\hat{x}^{(s)}\}_{s=1}^K$ 由何种非凸映射、BPDA 代理或梯度投影生成，目标函数 $q \mapsto \langle q, \ell^{(s)} \rangle$ 在 $\Delta^M$ 上严格线性。对任意允许至多 $S$ 次瓶颈反制切换的比较专家序列 $\{m_s^*\}_{s=1}^K$，Fixed-Share KL-MWU 产生的在线对偶分布序列 $\{q^{(s)}\}_{s=1}^K$ 满足动态切换遗憾上界：
 > $$\frac{1}{K}\sum_{s=1}^{K} \big\langle q^{(s)}, \ell^{(s)} \big\rangle - \frac{1}{K}\sum_{s=1}^{K} \ell_{m_s^*}^{(s)} \le \frac{(S+1)\ln M + (K-1) H_b(\gamma_{\text{eff}})}{\eta_q K} + \frac{\eta_q B^2}{2} = \mathcal{O}\!\left(B\sqrt{\frac{(S+1)\ln M}{K}}\right)$$
 > 特别地，对静态最坏反制分支（$S=0, \gamma \to 0, K=400, M=4$），平均对偶遗憾以 $\mathcal{O}(\sqrt{\ln 4 / 400})$ 次线性收敛至代理族最坏包络 $\min_{m \in \{1,\dots,M\}} \frac{1}{K}\sum_{s=1}^K \ell_m^{(s)}$；而每步重置锚点的无记忆香农熵正则（如原版 DiffAIM 式加权）等价于常数步长静态 Softmax，存在无法随 $K$ 消除的 $\Omega(1)$ 近似缺口。
+> *(注：理论界严格表述与对比口径待 12 月中旬论文成稿前按修订后的 η_q 与 γ 降调统一，不阻塞当前编码)*
 
 ### 3.4 像素域跨反制 PCGrad、死区感知单向 LPIPS 投影与单次 VJP 反传
 
@@ -139,7 +140,7 @@ $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\
    $$\mathcal{J}_{\text{latent}}\!\left(\hat{x}_t^{(k)}\right) = \Big\langle I_t^{(k)},\, \operatorname{sg}(g_{\text{img}}) \Big\rangle + \lambda_{\text{sem}} \mathcal{L}_{\text{sem}} - \lambda_{\text{struct}} \mathcal{L}_{\text{struct}} \qquad (\lambda_{\text{sem}}=2.0,\; \lambda_{\text{struct}}=0.1)$$
    执行**严格单次**反向传播获取潜空间梯度并完成带 $\ell_\infty$ 球约束的梯度上升：
    $$g_{\hat{x}} = \nabla_{\hat{x}_t^{(k)}} \mathcal{J}_{\text{latent}}\!\left(\hat{x}_t^{(k)}\right), \qquad \hat{x}_t^{(k+1)} = \operatorname{Proj}_{\mathcal{B}_\infty(x_{t,\text{ori}},\, \epsilon)}\!\Big(\hat{x}_t^{(k)} + \alpha_{\text{step}} \cdot g_{\hat{x}}\Big)$$
-   其中 $\alpha_{\text{step}} = 3.0, \epsilon = 0.05$；内循环 $N_a=10$ 步结束后按原版残差转移规则推进至下一逆去噪步：$\hat{x}_{t-1} = x_{t-1,\text{ori}} + (\hat{x}_t^{(N_a)} - x_{t,\text{ori}})$。
+   其中 $\alpha_{\text{step}} = 3.0, \epsilon = 0.05$；此处 $x_{t,\text{ori}}$ 为**当前时间步开始时、已携带前序时间步累计扰动的潜码**（而非干净反演潜码 `xTs`），$\epsilon$ 球每步以该值重新定心，避免实现偏差。内循环 $N_a=10$ 步结束后按原版残差转移规则推进至下一逆去噪步：$\hat{x}_{t-1} = x_{t-1,\text{ori}} + (\hat{x}_t^{(N_a)} - x_{t,\text{ori}})$。
 
 ---
 
@@ -149,10 +150,10 @@ $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\
 
 | 目标文件 | 改造动作与精确位置 | 工程防错强制检查项 |
 | :--- | :--- | :--- |
-| `DiffAIM/config.py` | 新增命令行参数：`--mode`（`diffaim` / `pure_t1`..`pure_t4` / `static_all` / `saddlegame`）、`--lambda_src`（默认 `1.5`）、`--tau_tgt`（`0.65`）、`--tau_src`（`-0.05`）、`--eta_q`（`2.0`）、`--gamma_fs`（`0.05`）、`--seed`（`42`）、`--log_q_path`。保留全部原版默认权重不变。 | 确保 `--mode diffaim` 时 100% 比特级复现原版行为。 |
-| `DiffAIM/utils/proxy_channels.py` *(新建)* | 封装纯 GPU 张量算子 `T1_Clean`、`T2_LightPurifyBPDA`、`T3_HeavyPurifyBPDA`、`T4_GeomJpegSTE`（统一输入输出 `[-1, 1]`，`[1, 3, 512, 512]`）。 | 单元测试验证：① 四分支输出严格落在 `[-1.0, 1.0]` 无 `NaN/Inf`；② `T2/T3` 反向梯度对输入等于恒等映射；③ `T4` 反向梯度非恒等且具备空间重采样转置特性。 |
+| `DiffAIM/config.py` | 新增命令行参数：`--mode`（`diffaim` / `pure_t1`..`pure_t4` / `static_all` / `saddlegame`）、`--lambda_src`（默认 `1.5`）、`--tau_tgt`（`0.75`）、`--tau_src`（`-0.05`）、`--eta_q`（`0.10`）、`--gamma_fs`（`0.05`）、`--seed`（`42`）、`--log_q_path`。保留全部原版默认权重不变。 | 确保 `--mode diffaim` 时同配置下统计口径一致。 |
+| `DiffAIM/utils/proxy_channels.py` *(新建)* | 封装反制代理算子 `T1_Clean`（保留轻量 `input_diversity`）、`T2_LightPurifyBPDA`（单步潜空间去噪，$t_{\text{proxy}} \sim \mathcal{U}[50, 75]$）、`T3_HeavyPurifyBPDA`（单步潜空间去噪，$t_{\text{proxy}} \sim \mathcal{U}[100, 150]$）、`T4_GeomJpegSTE`（统一输入输出 `[-1, 1]`，`[1, 3, 512, 512]`）。 | 单元测试验证：① 四分支输出严格落在 `[-1.0, 1.0]` 无 `NaN/Inf`；② `T2/T3` 反向梯度对输入等于恒等映射，且调用 `ldm.unet` 前向时临时关闭/绕过 `AttentionStore` Hook 不污染主干注意力缓存；③ `T4` 反向梯度非恒等且具备空间重采样转置特性。 |
 | `DiffAIM/utils/saddle_game.py` *(新建)* | 实现：① `precompute_fr_anchors()` 预缓存源/目标归一化特征；② `compute_branch_utility_and_grad()` 逐分支独立求 $\ell_m$ 与 $g_m$（`retain_graph=False`，内部 $w_{m,i}$ 强制 `.detach()`）；③ `FixedShareMWU` 状态类；④ `pcgrad_aggregate()`（带固定种子排列与 $\varepsilon=10^{-8}$）；⑤ `one_way_lpips_project()`（带 `lpips_eps=0.01` 死区判断）。 | 单元测试传入全零梯度分支 `g_m = 0`，确认 `pcgrad_aggregate` 与 `one_way_lpips_project` 输出有限且无除零异常。 |
-| `DiffAIM/main.py` | ① 第 54 行反演前调用 `precompute_fr_anchors()` 并初始化 `mwu = FixedShareMWU(M=4, eta_q=args.eta_q, gamma=args.gamma_fs)`；② 第 98 行 `img = ldm.vae.decode(...)` 后构造 `img_leaf = img.detach().requires_grad_(True)`；③ 替换第 100–127 行为 `g_img` 计算与 `J_latent = (img * g_img.detach()).sum() + semantic_loss * args.semantic_loss_weight - structural_loss * args.structural_loss_weight`，单次调用 `torch.autograd.grad(J_latent, xt_adv)[0]`；④ 每步将 $q^{(s)}$、$H(q^{(s)})$、$\ell_{1..4}^{(s)}$ 写入 JSONL 日志。 | **二次符号核查**：确认 `semantic_loss` 前为 **`+`**（最大化特征发散）、`structural_loss` 前为 **`-`**（最小化自注意力 MSE），与 `main.py` 第 123–124 行及第 129 行 `+ xt_adv.grad * args.step_size` 严格同向！ |
+| `DiffAIM/main.py` | ① 第 54 行反演前调用 `precompute_fr_anchors()` 并初始化 `mwu = FixedShareMWU(M=4, eta_q=args.eta_q, gamma=args.gamma_fs)`；② 第 98 行原版 `img = ldm.vae.decode(...)` 输出未做范围裁剪，构造 `img_leaf` 或送入各分支前必须显式执行 `.clamp(-1.0, 1.0)`，再构造 `img_leaf = img.detach().requires_grad_(True)`；③ 替换第 100–127 行为 `g_img` 计算与 `J_latent = (img * g_img.detach()).sum() + semantic_loss * args.semantic_loss_weight - structural_loss * args.structural_loss_weight`，单次调用 `torch.autograd.grad(J_latent, xt_adv)[0]`；④ 每步将 $q^{(s)}$、$H(q^{(s)})$、$\ell_{1..4}^{(s)}$ 写入 JSONL 日志。 | **二次符号核查**：确认 `semantic_loss` 前为 **`+`**（最大化特征发散）、`structural_loss` 前为 **`-`**（最小化自注意力 MSE），与 `main.py` 第 123–124 行及第 129 行 `+ xt_adv.grad * args.step_size` 严格同向！ |
 
 ### 4.2 512×512 单卡 24G 显存与耗时预算账本
 
@@ -161,9 +162,10 @@ $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\
   * 单次 UNet（`batch=2`，含 `AttentionStore` $\le 32^2$ 注意力图）+ 单次 VAE Decode（`batch=1`，`512×512`）前向激活图 $\approx 8.5\text{--}10.5\,\text{GB}$；
   * `img_leaf` 下游峰值：逐分支串行求导且 `retain_graph=False`，同一时刻仅驻留 **1 个分支** 的 3 个输入尺寸为 `112×112`/`160×160` 的轻量 FR 激活图（`< 0.4 GB`），4 个像素梯度张量缓存仅 $4 \times 3 \times 512^2 \times 4\,\text{B} \approx 12.6\,\text{MB}$；
   * **预计总峰值显存**：**`14.5 ~ 16.8 GB` < `24.0 GB`**（低于原版同时挂载 15 路 FR 激活图的显存占用）。
-* **单图推理耗时拆解**：
-  * UNet + VAE 400 次前反传次数与原版 **100% 相同（均为 400 次）**；
-  * FR 模型前向总次数：原版为 $400 \times (3 \times 5 + 3 \times 2\text{ [未缓存 src/tgt]}) = 8,400$ 次；本文预缓存后仅为 $6 + 400 \times (3 \times 4) = 4,806$ 次（**净减少 42.8% FR 前向**），足以抵消纯张量滤波与 4 向量像素内积开销，预计单图耗时与原版 DiffAIM 持平甚至略优。
+* **单图推理耗时拆解与实测口径**：
+  * 主干带梯度 UNet + VAE 反传次数与原版 **100% 相同（均为 400 次）**；
+  * FR 模型前向总次数：原版为 $400 \times (3 \times 5 + 3 \times 2\text{ [未缓存 src/tgt]}) = 8,400$ 次；本文预缓存后仅为 $6 + 400 \times (3 \times 4) = 4,806$ 次（**净减少 42.8% FR 前向**）；
+  * **换代理后的增量前向与排期联动**：因 $\mathcal{T}_2/\mathcal{T}_3$ 改为 `torch.no_grad()` 单步 UNet+VAE 代理，每次内迭代新增 2 次无梯度潜空间前向，实际单图耗时 $t$ 与峰值显存以 30 图验证实测为准；拿到实测 $t$ 后再最终敲定 Stage 2 主集规模（200 张或 500 张，或表 1/3 用子集、表 2 主对比跑 500 张）。
 
 ---
 
@@ -182,17 +184,17 @@ $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\
    * 在 `s = 0.15`、`s = 0.25`、`s = 0.35` 三档净化下，黑盒 `IR152` 的 **DSR 较配对 `DiffAIM_30` 绝对提升均 $\ge +15.0\%$**（至少多救回 $5/30$ 张图）；
    * 三档净化下的 **双达标率（ISR ∧ DSR）较配对 `DiffAIM_30` 绝对提升均 $\ge +13.3\%$**（至少净增 $4/30$ 张图，杜绝以毁损目标特征换取虚假高 DSR）；
    * 在 `s = 0.35` 下扭转相似度倒挂：30 张样本均值满足 **$\overline{\cos}(x', \text{tgt}) > \overline{\cos}(x', \text{src})$**。
-3. **5×7 迷你博弈矩阵最坏列严格占优**：
-   * 在全部 5 个评测反制列上，`SaddleGame-DiffAIM` 的**最坏列双达标率 $\min_c \text{Dual}(\cdot, c)$ 与最坏列 DSR $\min_c \text{DSR}(\cdot, c)$** 严格高于：原版 `DiffAIM`、4 个单分支纯策略（`Pure-T1`..`Pure-T4`）、静态均权 `/All`（固定 $q_m=1/4$，无 MWU、无 PCGrad）以及 `scipy.optimize.linprog` 在纯策略子矩阵上求得的离线混合纳什均衡值 $v^*$。
+3. **5×7 迷你博弈矩阵最坏列占优**：
+   * 在全部 5 个评测反制列上，`SaddleGame-DiffAIM` 的**最坏列双达标率 $\min_c \text{Dual}(\cdot, c)$ 与最坏列 DSR $\min_c \text{DSR}(\cdot, c)$** 不低于全部对手（原版 `DiffAIM`、4 个单分支纯策略 `Pure-T1`..`Pure-T4`、静态均权 `/All` [固定 $q_m=1/4$，无 MWU、无 PCGrad] 以及 `scipy.optimize.linprog` 在纯策略子矩阵上求得的离线混合纳什均衡值 $v^*$），且最坏列至少高出 1 张图（+3.33%）。
 4. **分级止损响应预案**：
    * *全通* $\to$ 立即冻结配置启动 CelebA-HQ 500 张批量生成；
-   * *画质达标但净化涨点处于 `+8%~+14%` 临界区（或 `q` 过早单峰饱和）* $\to$ 不切换底座，在预留 $2 \times 2$ 微网格（$\lambda_{\text{src}} \in \{1.2, 1.5\} \times \eta_q \in \{0.5, 1.0\}$）做 12 小时定点校准；
-   * *出现不可修复面部伪影（`PSNR < 24.0 dB` 且调小 `eps` 无效）* $\to$ 触发备选兜底切换至 WDP。
+   * *画质达标但净化涨点处于 `+8%~+14%` 临界区（或 `q` 过早单峰饱和）* $\to$ 不切换底座，在预留微网格（$\lambda_{\text{src}} \in \{1.2, 1.5\} \times \eta_q \in \{0.05, 0.10, 0.20\}$）做 12 小时定点校准；
+   * *出现不可修复面部伪影（`PSNR < 24.0 dB` 且调小 `eps` 无效）* $\to$ 留在 DiffAIM 上缩小方案（如保留双端裕度 + 静态均权，或精简代理分支）。
 
 ### 5.3 论文三张核心实验表锁定结构（未跑数据统一标 `TBD`）
 
 * **表 1：博弈收益矩阵与单图极小极大下界验证（留出黑盒 `IR152`，汇报 `DSR / 双达标率`）**
-  * **行（7 行）**：① `DiffAIM`（原版基线）；② `Pure-T1`（Clean + 双端裕度 DSR）；③ `Pure-T2`（轻度净化特化）；④ `Pure-T3`（重度两阶段净化特化）；⑤ `Pure-T4`（几何+JPEG 特化）；⑥ `Static-All`（均权无博弈无投影）；⑦ `Offline-LP Equilibrium (v*)`（ICCV 2017 AIP 范式强基线）；⑧ **`SaddleGame-DiffAIM (Ours)`**。*(注：若版面紧凑可将 `Pure-T2/T3` 合并展示或保持 8 行精简排版)*
+  * **行（8 行）**：① `DiffAIM`（原版基线）；② `Pure-T1`（Clean + 双端裕度 DSR）；③ `Pure-T2`（轻度净化特化）；④ `Pure-T3`（重度净化特化）；⑤ `Pure-T4`（几何+JPEG 特化）；⑥ `Static-All`（均权无博弈无投影）；⑦ `Offline-LP Equilibrium (v*)`（ICCV 2017 AIP 范式强基线）；⑧ **`SaddleGame-DiffAIM (Ours)`**。*(注：若版面紧凑可将 `Pure-T2/T3` 合并展示或保持 8 行精简排版)*
   * **列（6 列 + 最坏列）**：`Clean` | `SD Img2Img (s=0.15)` | `SD Img2Img (s=0.25)` | `SD Img2Img (s=0.35)` | `DiffPure / FacePurifier` *(ICME 终稿补齐)* | `Composite (Crop+JPEG Q=30)` | **`Worst-Case Min` ↑**。
 * **表 2：跨 4 黑盒 FR 模型鲁棒性、视觉保真度与推理开销主对比（CelebA-HQ 500 张 + FFHQ 200 张）**
   * **对比基线**：传统/GAN 代表基线（如 `AMT-GAN` 或 `TIP-IM`）、`DiffProtect`、`WDP`、`DiffAIM`、**`SaddleGame-DiffAIM (Ours)`**。
@@ -214,10 +216,10 @@ $$\tilde{q}_m^{(s)} = \frac{q_m^{(s-1)} \exp\!\Big(-\eta_q \, \operatorname{sg}\
 | 章节与目标篇幅 | 核心论点（Core Argument） | 支撑证据映射（Supporting Evidence） | 预设审稿人挑战与正文防御口径（Counter-Argument & Response） | 论证强度 |
 | :--- | :--- | :--- | :--- | :---: |
 | **Sec. 1 Introduction**<br>标准：`1.00 页`<br>*(约 700–800 词 + 图 1)* | 现有扩散隐私保护被像素级滤波下的高 ISR 掩盖了致命盲区：外部扩散流形净化会触发源身份向反演锚点剧烈回弹（DSR 雪崩）；必须将保护建模为逆扩散步内的单图在线鞍点博弈。 | • `N=76` 实测数据对比（像素滤波 ISR `>90%` vs. `s=0.35` 下 DSR `26.32%`、`cos(src)>cos(tgt)`）<br>• **图 1（右栏顶动机图）**：直观展示流形锚点非对称回弹与双指标背离 | **挑战**：“这只是需要更强的数据增广（EOT）而已。”<br>**防御**：第 3 段直接点明短内循环（$N_a=10$）与强感知约束下静态 EOT（`/All`）因简单分支主导与梯度互消而失效，引出在线无悔分配与投影的必要性。 | **Strong** |
-| **Sec. 2 Related Work**<br>标准：`0.75 页`<br>*(紧缩兜底：`0.55 页`)* | 从“扩散式 Anti-FR”与“安全博弈/多变换对抗优化”双线切入，确立本文在“免训练逆扩散轨迹内生在线鞍点保护”上的空白生态位。 | • 2.2 节五路精准切割表（`AIP 2017`、`DiffAIM`、`WDP`、`DiffPrivate/MIRAGE`、`Wang 2021 + PCGrad`） | **挑战**：“与 NeurIPS 2021 多变换极小极大或 WDP 重叠。”<br>**防御**：显式区分“内部生成衰减 vs. 外部未知净化”与“像素 $L_p$ 凸投影 vs. 潜扩散 `img_leaf` 单次 VJP 拆分 + 单向感知保护”。 | **Strong** |
-| **Sec. 3 Methodology**<br>标准：`1.75 页`<br>*(含通栏图 2 + 命题 1)* | 通过 `img_leaf` 叶节点拆分，在不增加大模型反传次数的前提下，联合双端裕度抗回弹效用、中尺度异构 BPDA 代理、跨步 Fixed-Share MWU 与像素截面梯度手术，实现单图最坏情况保护。 | • 式 3.1–3.4 完整闭环推导<br>• **图 2（通栏架构图）**：单次 UNet+VAE 管线与 `img_leaf` 四分支在线博弈拓扑<br>• **Proposition 1**：Fixed-Share 切换无悔界 vs. 无记忆 Softmax $\Omega(1)$ 缺口 | **挑战 1**：“非凸网络 + BPDA 下凭什么叫鞍点/无悔？” $\to$ 严格恪守三条理论红线，仅在对偶单纯形上声称精确无悔。<br>**挑战 2**：“为何不用真实 SD 做生成期代理？” $\to$ 避免 Hook 污染、显存爆炸与同源架构自过拟合。 | **Strong** |
+| **Sec. 2 Related Work**<br>标准：`0.75 页`<br>*(紧缩兜底：`0.55 页`)* | 以“扩散式人脸隐私保护与流形净化鲁棒性”为唯一主轴，辅以“多变换鲁棒引导与梯度冲突消解”优化溯源，自然导出逆扩散步内最坏情况引导问题。 | • 2.2 节主次分明的切割表（主轴聚焦 `DiffAIM`、`WDP`、`DiffPrivate/MIRAGE`；末段简要溯源 `Wang 2021 + PCGrad` 与离线 `AIP`） | **挑战**：“与现有抗净化扩散保护或多变换优化有何本质不同？”<br>**防御**：明确区分“生成期内部衰减 vs. 出图后外部流形净化源回弹”，以及“无锚点像素 $L_p$ 优化 vs. 潜扩散 `img_leaf` 单次 VJP 拆分 + 单向感知保护”。 | **Strong** |
+| **Sec. 3 Methodology**<br>标准：`1.75 页`<br>*(含通栏图 2 + 命题 1)* | 通过 `img_leaf` 叶节点拆分，在不增加大模型反传次数的前提下，联合双端裕度抗回弹效用、单步潜空间 BPDA 代理、跨步 Fixed-Share MWU 与像素截面梯度手术，实现单图最坏情况保护。 | • 式 3.1–3.4 完整闭环推导<br>• **图 2（通栏架构图）**：单次 UNet+VAE 管线与 `img_leaf` 四分支在线博弈拓扑<br>• **Proposition 1**：Fixed-Share 切换无悔界 vs. 无记忆 Softmax $\Omega(1)$ 缺口 | **挑战 1**：“非凸网络 + BPDA 下凭什么叫鞍点/无悔？” $\to$ 严格恪守三条理论红线，仅在对偶单纯形上声称精确无悔。<br>**挑战 2**：“为何不采用多步真实扩散采样做生成期代理，以及如何防同源过拟合？” $\to$ 采用极轻量单步潜空间代理（无多步采样与重训，且临时绕过 `AttentionStore` Hook 防污染），并在评测阶段通过完全异构的 DiffPure / FacePurifier 验证跨架构泛化。 | **Strong** |
 | **Sec. 4 Experiments**<br>标准：`2.00 页`<br>*(含表 1、表 2、表 3 + 演化图)* | 在留出黑盒与异构真实扩散净化器上，`SaddleGame-DiffAIM` 显著逆转 DSR 崩塌，最坏列严格击败单信道策略、静态 `/All` 与离线 LP 均衡 $v^*$，且保持视觉高保真与同等推理效率。 | • **表 1**：博弈矩阵与离线 $v^*$ 对比<br>• **表 2**：跨库跨模型主对比 + **单图耗时（s/img）与显存（GB）**<br>• **表 3**：全链条消融（含 `Clean + 大 λ_src`）<br>• $q^{(s)}$ 与熵值跨步演化曲线 | **挑战 1**：“涨点是不是只靠加了 $\lambda_{\text{src}}$？” $\to$ 表 3 第 2 行 `Clean + λ_src=1.5` 直接实证证伪。<br>**挑战 2**：“4 分支 PCGrad 是否严重拖慢速度？” $\to$ 表 2 实测耗时证明预缓存+去 `diversity=5` 后与原版持平。 | **Strong** |
-| **Sec. 5 Limitations & Conclusion**<br>标准：`0.50 页`<br>*(紧缩兜底：`0.30 页`，腾出 `0.65 页` 放 22–26 篇精选引用)* | 诚实界定推理期图像级黑盒净化威胁模型边界，总结评测范式（ISR+DSR 双达标）与扩散内生在线博弈方法论贡献。 | • 明确威胁模型覆盖边界与 `img_leaf` 可扩展架构说明 | **挑战**：“面对模型重训蒸馏（FaceLinkGen）或离散码本盲修复（CodeFormer）是否有效？”<br>**防御**：主动在 Limitations 诚实划界——当前轻量像素代理聚焦连续流形去噪与几何/压缩信道，重训蒸馏与离散码本重绘属代理族覆盖外边界，留作未来异构代理扩展方向。 | **Strong** |
+| **Sec. 5 Limitations & Conclusion**<br>标准：`0.50 页`<br>*(紧缩兜底：`0.30 页`，腾出 `0.65 页` 放 22–26 篇精选引用)* | 诚实界定推理期图像级黑盒净化威胁模型边界，总结评测范式（ISR+DSR 双达标）与扩散内生在线博弈方法论贡献。 | • 明确威胁模型覆盖边界与 `img_leaf` 可扩展架构说明 | **挑战**：“面对模型重训蒸馏（FaceLinkGen）或离散码本盲修复（CodeFormer）是否有效？”<br>**防御**：主动在 Limitations 诚实划界——当前轻量单步潜空间与像素代理族聚焦连续流形去噪与几何/压缩信道，重训蒸馏与离散码本重绘属代理族覆盖外边界，留作未来异构代理扩展方向。 | **Strong** |
 
 ---
 

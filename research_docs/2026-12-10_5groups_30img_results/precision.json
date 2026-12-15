@@ -1,0 +1,22 @@
+{
+  "unet": "torch.float16",
+  "vae": "torch.float16",
+  "text_encoder": "torch.float16",
+  "fr": {
+    "IRSE50": [
+      "torch.float32"
+    ],
+    "IR152": [
+      "torch.float32"
+    ],
+    "FaceNet": [
+      "torch.float32"
+    ],
+    "MobileFace": [
+      "torch.float32"
+    ]
+  },
+  "lpips": [
+    "torch.float32"
+  ]
+}

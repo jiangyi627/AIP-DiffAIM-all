@@ -1,0 +1,20 @@
+W1129 17:44:51.079000 7932 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]
+Loading weights:  28%|██▊       | 54/196 [00:00<00:00, 500.78it/s]
+Loading weights:  54%|█████▎    | 105/196 [00:00<00:00, 481.45it/s]
+Loading weights:  79%|███████▊  | 154/196 [00:00<00:00, 482.80it/s]
+Loading weights: 100%|██████████| 196/196 [00:00<00:00, 474.62it/s]
+[SD components] 10/76; allocated 1829 MiB
+[SD components] 20/76; allocated 1829 MiB
+[SD components] 30/76; allocated 1829 MiB
+[SD components] 40/76; allocated 1829 MiB
+[SD components] 50/76; allocated 1829 MiB
+[SD components] 60/76; allocated 1829 MiB
+[SD components] 70/76; allocated 1829 MiB
+[SD components] 76/76; allocated 1829 MiB
+[Evaluated] Cand_1Step_UNet_t50: IR152 tgt/src=0.3123/0.1476; FAR .01 89.47% / 53.95% / 52.63%
+[Evaluated] Cand_1Step_UNet_t75: IR152 tgt/src=0.3133/0.1748; FAR .01 89.47% / 40.79% / 39.47%
+[Evaluated] Cand_1Step_UNet_t100: IR152 tgt/src=0.3109/0.1996; FAR .01 90.79% / 35.53% / 34.21%
+[Evaluated] Cand_1Step_UNet_t125: IR152 tgt/src=0.3058/0.2217; FAR .01 89.47% / 31.58% / 28.95%
+[Saved] D:\idea\research_docs\r1_proxy_probe_report.md; peak 2439.0 MiB; elapsed 160.3s

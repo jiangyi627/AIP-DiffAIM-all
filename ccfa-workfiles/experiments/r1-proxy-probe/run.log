@@ -1,0 +1,25 @@
+[Self-test] range, seed, TV energy, chroma and metric checks passed
+[Generated] T2_LightPurify: 76 images, 3.2s
+[Generated] T3_HeavyPurify: 76 images, 3.7s
+W1129 16:44:39.126000 3328 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]
+Loading weights:  28%|██▊       | 54/196 [00:00<00:00, 533.35it/s]
+Loading weights:  55%|█████▌    | 108/196 [00:00<00:00, 509.40it/s]
+Loading weights:  82%|████████▏ | 160/196 [00:00<00:00, 506.43it/s]
+Loading weights: 100%|██████████| 196/196 [00:00<00:00, 494.28it/s]
+[SD components] 10/76; allocated 1829 MiB
+[SD components] 20/76; allocated 1829 MiB
+[SD components] 30/76; allocated 1829 MiB
+[SD components] 40/76; allocated 1829 MiB
+[SD components] 50/76; allocated 1829 MiB
+[SD components] 60/76; allocated 1829 MiB
+[SD components] 70/76; allocated 1829 MiB
+[SD components] 76/76; allocated 1829 MiB
+[Evaluated] No Defense (recomputed): IR152 tgt/src=0.3105/0.0679; FAR .01 92.11% / 80.26% / 75.00%
+[Evaluated] T2_LightPurify: IR152 tgt/src=0.3051/0.0627; FAR .01 90.79% / 86.84% / 80.26%
+[Evaluated] T3_HeavyPurify: IR152 tgt/src=0.2159/0.0317; FAR .01 68.42% / 92.11% / 63.16%
+[Evaluated] Cand_VAE_Roundtrip: IR152 tgt/src=0.3059/0.0681; FAR .01 92.11% / 85.53% / 80.26%
+[Evaluated] Cand_1Step_UNet_t150: IR152 tgt/src=0.2985/0.2407; FAR .01 88.16% / 19.74% / 17.11%
+[Evaluated] Cand_1Step_UNet_t250: IR152 tgt/src=0.2684/0.2904; FAR .01 85.53% / 10.53% / 10.53%
+[Saved] D:\idea\research_docs\r1_proxy_probe_report.md; peak 2439.0 MiB; elapsed 153.2s

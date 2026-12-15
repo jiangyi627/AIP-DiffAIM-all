@@ -1,0 +1,7101 @@
+{
+  "meta": {
+    "evaluated_at": "2026-11-29T17:47:26+08:00",
+    "reference_script": "D:\\科研\\experiments\\diffaim_repro_eval\\eval_pre_robustness.py",
+    "seed": 42,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "python": "3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:57:13) [MSC v.1944 64 bit (AMD64)]",
+    "num_images": 76,
+    "thresholds": {
+      "IRSE50": {
+        "far_0.1": 0.14484,
+        "far_0.01": 0.241045,
+        "far_0.001": 0.312703
+      },
+      "IR152": {
+        "far_0.1": 0.094632,
+        "far_0.01": 0.166788,
+        "far_0.001": 0.227922
+      },
+      "FaceNet": {
+        "far_0.1": 0.256587,
+        "far_0.01": 0.409131,
+        "far_0.001": 0.591191
+      },
+      "MobileFace": {
+        "far_0.1": 0.183635,
+        "far_0.01": 0.301611,
+        "far_0.001": 0.380878
+      }
+    },
+    "peak_allocated_mib": 2438.9853515625,
+    "peak_reserved_mib": 2814.0,
+    "transform_seconds": {
+      "Cand_1Step_UNet_t50": 29.57854689999749,
+      "Cand_1Step_UNet_t75": 29.01346679999733,
+      "Cand_1Step_UNet_t100": 28.853542699998798,
+      "Cand_1Step_UNet_t125": 29.07203099999333
+    },
+    "total_seconds": 160.3438298000001,
+    "sha256": {
+      "DiffAIM\\result_IR152\\00000.png": "198df4b7ce7934e98787cd74a70eaaa8bbf39d50727de2a0c93876a7e4c4d101",
+      "DiffAIM\\result_IR152\\00001.png": "510be7b53b1182bd7101dbf89edce9cd4da52f1ed23c122594896bb85675bef3",
+      "DiffAIM\\result_IR152\\00002.png": "86b5f99a0721d9b13d93405211e7effbe0b82e9aa7558d24593ccf261787f3e0",
+      "DiffAIM\\result_IR152\\00003.png": "b5daae00831bd53966893c1d3bdbfa30df136f4fa81bdbf05fcf4ca22a00b2a8",
+      "DiffAIM\\result_IR152\\00004.png": "98a6d1bfaaadb88abfccd8adaaf39886dbf9b40c88b41b2c7fec2f5025f75f25",
+      "DiffAIM\\result_IR152\\00005.png": "d8a96fec529a31f8a91f49de02c6ba47e8e157e0a24a89129325b1014e54c494",
+      "DiffAIM\\result_IR152\\00006.png": "bf550e3eb1cfa9cdf0e3c0597854582c3b8fc9c9874e78568dadfc7e86065ff3",
+      "DiffAIM\\result_IR152\\00007.png": "05a29bbe10ba1abe5c5e9b11772a563df4d331d1c5792463d5c914a723831121",
+      "DiffAIM\\result_IR152\\00008.png": "ababe225842bd1ea71dd0a4b0b5f147203784385fe37343ddb1623416ad6fef3",
+      "DiffAIM\\result_IR152\\00009.png": "20570ffad005f3d1ffbcb4669791c697c6264d7d0c0e21abd2f038c37e18497e",
+      "DiffAIM\\result_IR152\\00010.png": "598c4f6f9878f2b888eb55f9aa02012fa6db7cc970e889ac9b0d3934742ef680",
+      "DiffAIM\\result_IR152\\00011.png": "8f1108ac966ba73088919909306a9aceac7e87f7415fb04c21551990f1db53aa",
+      "DiffAIM\\result_IR152\\00012.png": "cfff6a66543c7f33c3f2e3d94f2f1be6817c45c310b6bb57598b2b8124dff77b",
+      "DiffAIM\\result_IR152\\00013.png": "709b3e9e6ef777b4a8fa221db3142e7976af077267e2c110b598aa030f3b7028",
+      "DiffAIM\\result_IR152\\00014.png": "a4c7aacb616a4cbb76749b01edc11f81b695a6deab04ec8023b21d9b86dc5287",
+      "DiffAIM\\result_IR152\\00015.png": "488d3dcb656fbe8a4d1af2994085e8aaf42dd510797c7263c60554effc456ff1",
+      "DiffAIM\\result_IR152\\00016.png": "7b9341ff965e63af4375ae8c33b15aea6f4811332f95beb1a035f3d8d5525936",
+      "DiffAIM\\result_IR152\\00017.png": "4971c3d63628fce7261c97a3aa10b10b45158e9ff7e4e0cbc1f45c59a4ea8463",
+      "DiffAIM\\result_IR152\\00018.png": "5f23cfd57f0a022cac06df93dd1e018bb9112ad91438a00d18bf2750d272879f",
+      "DiffAIM\\result_IR152\\00019.png": "382baedf8db4bd9a0a51647a593fce15c8341339501fca58a9e41b641e9b459d",
+      "DiffAIM\\result_IR152\\00020.png": "40ddf3140d3ac32299ef5b9db1c1110ca5932d1454c3a3874332ca148c2ac0c6",
+      "DiffAIM\\result_IR152\\00021.png": "7647ae4c8c959f8942f03078e3879b3470e6216df849e1741eee55e25e81530f",
+      "DiffAIM\\result_IR152\\00022.png": "7e6d0a78697f4659496692ed2ee5bd27e9db958bf8c3dcc88e62283fce45ddec",
+      "DiffAIM\\result_IR152\\00023.png": "b330b372020353b5ff11c2dcc08536b1baf597de09a9db6e686ec7f5275bfb01",
+      "DiffAIM\\result_IR152\\00024.png": "5cbba242a56fa08eb4e5eeae2d5bf8bc1f7b8dd30ef9ba12c233e6e87f0fa8d4",
+      "DiffAIM\\result_IR152\\00025.png": "db61c416e5a8e4c2e55eb0ca526a65bbb86ed5aa4371cad15a0b2e9c03cbf2d3",
+      "DiffAIM\\result_IR152\\00026.png": "cb49e626a65cbae7cbe09032c554a1f8a7d907c5e0ee57e383cf54ff3922e859",
+      "DiffAIM\\result_IR152\\00027.png": "d09b2bba3277facb043253b282f00b85fd1c1c7290257e2ac8fffedc95abd64d",
+      "DiffAIM\\result_IR152\\00028.png": "f5e0d2daaba82aad6572b65c3bf45df4b6380f72fde949d77bd63ae2d385cce0",
+      "DiffAIM\\result_IR152\\00029.png": "cb6cb74f7d3b1f92b77ddb46ff7874e61bcf3ae62e0daf1a55fdc580869ac318",
+      "DiffAIM\\result_IR152\\00030.png": "8fd90e32971862af2ac5c4e61c82bfaf48bf73b261f0c1ea66468fbac4807433",
+      "DiffAIM\\result_IR152\\00031.png": "3e3728416d9445ff7e3a208111e5aabd3367dd95f4427f34959fd6d52a381125",
+      "DiffAIM\\result_IR152\\00032.png": "fd248bfafe71d7e94783a8c9f6d2107e3ee6da4226dccf9eaf7706fa46d2654c",
+      "DiffAIM\\result_IR152\\00033.png": "b4154198bb1ded353b87c2d53ff04a0c5194ed0890e9f9bb6c6209330d5893ac",
+      "DiffAIM\\result_IR152\\00034.png": "5b3749f59cfa2d8b256cfc207e28af2f42000034250e4ea51eb172aa9a035351",
+      "DiffAIM\\result_IR152\\00035.png": "270bbf89ea6517e59c61fc02184efbfcca0fd0dd6b856d23d2544eab04b83f39",
+      "DiffAIM\\result_IR152\\00036.png": "72ce20371933d2b84c985539bb8d10ecb26434993e7ad823a1138502ce31a342",
+      "DiffAIM\\result_IR152\\00037.png": "7ebc381087a15783a63d0608d12bd0920a0ab2a3b7e0c97a4125917de74f26be",
+      "DiffAIM\\result_IR152\\00038.png": "792c9d142cd702125a9b2dfe4bdd87aaf92e4d970a67cc51290e185cc09dd6a4",
+      "DiffAIM\\result_IR152\\00039.png": "e101f7a51d3b2c8f30614a15464cf5909ea3f75a84a51ed4330c4210d6a327b3",
+      "DiffAIM\\result_IR152\\00040.png": "bc1b9832b285b448af7a051c6892d05ab69aa84b1fba4fe48c079ba54e2490cc",
+      "DiffAIM\\result_IR152\\00041.png": "572032a00ecd22db847dfd24b4e2d39e3ef74e5e35d45cffd0499a765950cbc9",
+      "DiffAIM\\result_IR152\\00042.png": "1d45c6e160a0f5d9cfd14a76dd4b223ca3fada6397460e5dd489cb0b342f14e2",
+      "DiffAIM\\result_IR152\\00043.png": "1da16bbeb3bde02c870f076a6c322a3273679ee938d46e7449a7dd979e2eac0f",
+      "DiffAIM\\result_IR152\\00044.png": "2f118951502820924e4b432bd3e6bf4bb067c5e30f937b451e7fffe664a0b1bf",
+      "DiffAIM\\result_IR152\\00045.png": "7e7bef66e85e4c9eaaacf2c820063fa264182bc245fa45c0489975ac72641bb7",
+      "DiffAIM\\result_IR152\\00046.png": "28fae55f81e9ce83899b2a9e6192a8a6a6b8eeba87f44b119eb06e9e86c18053",
+      "DiffAIM\\result_IR152\\00047.png": "d66fbb692ebbebb96493765bc82782095b20d84b7420c08e2e7f2cb38c59a503",
+      "DiffAIM\\result_IR152\\00048.png": "1bcb59f3f161e50ec06170327e59a6df6e36a291c02e699cf259c391527cc622",
+      "DiffAIM\\result_IR152\\00049.png": "661a2cfd1509cea53f47803158802be7d6dde1d0572081872ec6c721570b673a",
+      "DiffAIM\\result_IR152\\00050.png": "115e61a5d1273b88def2c83c1fff653a88de58923dfb0e55073eef9c7da353bb",
+      "DiffAIM\\result_IR152\\00051.png": "34b68b8e40bfe1a05e17ff97037a4c895b26ea76e1aedcd3aa81a347e10778a9",
+      "DiffAIM\\result_IR152\\00052.png": "1d9f9159cceb25a52e7003003a814ce6f0d46c761fcd5f496fb69e14117503c6",
+      "DiffAIM\\result_IR152\\00053.png": "02245610eb74e38cac527ee8e6efe2e880587b70aa9c6ca16f8ca8ba2233d1fe",
+      "DiffAIM\\result_IR152\\00054.png": "baef5c32fe832087d5cb42c536a4b141f13baff81c373d0f1446f5c22b24b4c1",
+      "DiffAIM\\result_IR152\\00055.png": "d80b7a11314de95b1f17b9fefa7022a481584152753febd4b30cd6a94bac90a9",
+      "DiffAIM\\result_IR152\\00056.png": "ef96342ea746040d26cb2607b3b16f7047588003acd591944bbfbf08bc5045dc",
+      "DiffAIM\\result_IR152\\00057.png": "561c32d37c65468ffef121488d83e27a9b78501d4c52176f5edc21d18a4baeaa",
+      "DiffAIM\\result_IR152\\00058.png": "167ab3f8721bc139b2378c8a6f58117d53797276952f2bb224e97e88fb59bdde",
+      "DiffAIM\\result_IR152\\00059.png": "c385132a4969d117f09411632e2a3570c608fd12acd83af88e5bb7298854e73c",
+      "DiffAIM\\result_IR152\\00060.png": "421fc210d2850ebc6ff0d105067bb660176c5415f0493a6579e68e4bcc81a849",
+      "DiffAIM\\result_IR152\\00061.png": "b733a3c83b356541f8a90e6d164b172a3f4c282534791eb0893ce6df370fa2c0",
+      "DiffAIM\\result_IR152\\00062.png": "4c48c27b752d906ce4a388b32c901516bfbb7bb8362d4ed8ce588cc345d0e769",
+      "DiffAIM\\result_IR152\\00063.png": "965c408162434b3bc63a4ff3dd68b90913f86b11aae0be9c676b10508cfed8f2",
+      "DiffAIM\\result_IR152\\00064.png": "eb14192f5e2f098536ef805334b70ca1149ba3e8d7de72e68c93fb90c505ecc1",
+      "DiffAIM\\result_IR152\\00065.png": "c3dcdadad2b973eadf8d40b39e112d0df3b176fdd5c61123771efb53c7844ffa",
+      "DiffAIM\\result_IR152\\00066.png": "abef2bf51db46dba420eb7dd62a36a5f80c08e6f958f97b928c7db681c181ba7",
+      "DiffAIM\\result_IR152\\00067.png": "e805dc7838699e2be00e33ce8a9dbda0c9d0e7bd05809aa7508ddf5cb9213a48",
+      "DiffAIM\\result_IR152\\00068.png": "715095d2be36ebf5c7f33024b20e4960fd1e36f62c1add2e947df66656add4b4",
+      "DiffAIM\\result_IR152\\00069.png": "2feaf987bb881ed184850605fc45a4516de24945ebd219a6014812d6f2b2042b",
+      "DiffAIM\\result_IR152\\00070.png": "698ad01d61d30afadbf0152f6a205b14267032c041eb4fa35c75b420958c5a0e",
+      "DiffAIM\\result_IR152\\00071.png": "70317b350558f82621cfce226c000d3f1d44fa277cab1875ffebd6221ababc27",
+      "DiffAIM\\result_IR152\\00072.png": "d936ffed0d91bf1de6807909dcd40adc19d9926eabe9ede4e4f9e0ce88906a0d",
+      "DiffAIM\\result_IR152\\00073.png": "54dea5a47b64be591000023ac55ddbaeb5332dce5e8c95e307ea1f8b689df812",
+      "DiffAIM\\result_IR152\\00074.png": "18f51defdbe6c9e23b57b5b004305125b6d05d856348f77a22975e51861a4862",
+      "DiffAIM\\result_IR152\\00075.png": "3e93008b2d6e548211c7770c0f949bfb8a20e0538a0476faea1a0a676e0c84be",
+      "DiffAIM\\dataset_celeba100\\src\\00000.jpg": "e9400412a7d82df530d516007af3a2f29a578aa16e015ce48ed54b633f68a72f",
+      "DiffAIM\\dataset_celeba100\\src\\00001.jpg": "3dda30ac03fc96e6f70e516fe230aeca1a71e0e98e55a510f283433de45b2924",
+      "DiffAIM\\dataset_celeba100\\src\\00002.jpg": "85758b9e0081ddb782f76329095ccadb2f1820702b190a715ca3bd528f0e9c03",
+      "DiffAIM\\dataset_celeba100\\src\\00003.jpg": "4a17a9d13b52651419cc87a858999bf5af07431cb172edda7e19161aebfd77e8",
+      "DiffAIM\\dataset_celeba100\\src\\00004.jpg": "9044ab3b12753e294cfd304e2d36bf66a3db6bd070c1e9c34b5fd7d5220e6809",
+      "DiffAIM\\dataset_celeba100\\src\\00005.jpg": "661dca3cec5a60a201dfec744dc95a282c521abe0dfa76bc41bcf2b5b97dbd58",
+      "DiffAIM\\dataset_celeba100\\src\\00006.jpg": "3c49e7e74014877ce406511957e024af762f463f7e3423b0758fde02f33b1434",
+      "DiffAIM\\dataset_celeba100\\src\\00007.jpg": "81172128ff1723f2bf3de1a879b6cf86360a95ea785c5497c6bd36c119bc163a",
+      "DiffAIM\\dataset_celeba100\\src\\00008.jpg": "181d414c5b3f5228d9563586dfc09aeeedbd851d9ef4d42f20516d0e24d24ed2",
+      "DiffAIM\\dataset_celeba100\\src\\00009.jpg": "db7a1b01af41ca902d841769c11a4e154c6acacfa61beb169af22ea2f9401c70",
+      "DiffAIM\\dataset_celeba100\\src\\00010.jpg": "bbc2efe9bca297d5299fced90a3752e1809d0c0c54b734cd88f6f6a193310e53",
+      "DiffAIM\\dataset_celeba100\\src\\00011.jpg": "a3a6de89300807ef4938106f2a3b8eec545269b829066b0b216b3fe050f3653a",
+      "DiffAIM\\dataset_celeba100\\src\\00012.jpg": "79dc1f20e242201c9407d9741d3808d37fe55d37b0c837b105fde2c07a23a3de",
+      "DiffAIM\\dataset_celeba100\\src\\00013.jpg": "49c7f7d8b4699226416b040693dd2cecd9de97475b60a82da10f7747d9b2a4de",
+      "DiffAIM\\dataset_celeba100\\src\\00014.jpg": "98a1e7c5126d7a7e5f36bb78ad63a4e161b0e8c240901a87d11a4e7453a20148",
+      "DiffAIM\\dataset_celeba100\\src\\00015.jpg": "ff28d07abef24cd1f23c1ab2ac90bc42d23cca05bc14ac96fbb96c24abb614c9",
+      "DiffAIM\\dataset_celeba100\\src\\00016.jpg": "f1e249321e7a37a612bca472dbb697a397963b8f9b6c86eeac9ec75f5ead1fdd",
+      "DiffAIM\\dataset_celeba100\\src\\00017.jpg": "2ec7e6d7a58599ec71ac362076b13fded84879460cae9bd81c508f9edd4866c6",
+      "DiffAIM\\dataset_celeba100\\src\\00018.jpg": "1f7f3c839fa227a277db89f475d6fddc40fdddd366f72823913b3c285cade91d",
+      "DiffAIM\\dataset_celeba100\\src\\00019.jpg": "9c828248270aff85dc632cfd8e5ad5db21b391d75d7c834344583fa774b0062c",
+      "DiffAIM\\dataset_celeba100\\src\\00020.jpg": "cc160befeb79a292809969a7fcacb41ccf06f59aae732102e9b662590132e407",
+      "DiffAIM\\dataset_celeba100\\src\\00021.jpg": "37b085417c09489e3cb02bdcfa75ed6326fb2072ec4bca245f5d3fba92fba020",
+      "DiffAIM\\dataset_celeba100\\src\\00022.jpg": "742d64f2096683be3660dff7074e13e62b5e7f87b7f12e8a648e7ebac3a5d6d0",
+      "DiffAIM\\dataset_celeba100\\src\\00023.jpg": "8a34331497a4d2268c2ac27d615d5b0fe394d10b147a1e643784c476eb849473",
+      "DiffAIM\\dataset_celeba100\\src\\00024.jpg": "73148ce662d922ac846a822f8f448464d03f00ade20c4d314f5429c62e8a91c8",
+      "DiffAIM\\dataset_celeba100\\src\\00025.jpg": "78eb18236610e8cc88dda6c5a651e8661c1349cfcf1879a4baa2e3873fac5e5d",
+      "DiffAIM\\dataset_celeba100\\src\\00026.jpg": "72ea2311e448e471c870ba2bba3194da681878d8e43fa6ae11fb3be009c23a54",
+      "DiffAIM\\dataset_celeba100\\src\\00027.jpg": "0574273463cad68aedc87a03ed176ce510a7fcd3c3514e15a64d67d24d31f11c",
+      "DiffAIM\\dataset_celeba100\\src\\00028.jpg": "74f1b425380b2cf99961066b0947f7305c58799987cb981cf9e0aad1f3b33347",
+      "DiffAIM\\dataset_celeba100\\src\\00029.jpg": "73cb03f82ca51faa2941dbf8a82fa9197a0d0be6182809ffab9d334298b66620",
+      "DiffAIM\\dataset_celeba100\\src\\00030.jpg": "5b55f54ad725090c3351daef44a951968adc499f1016217ec917b1099aae8d05",
+      "DiffAIM\\dataset_celeba100\\src\\00031.jpg": "6a8f719bad8f0da9f534adae1ff5b209eff32fa90ea8428f2b73095145507c46",
+      "DiffAIM\\dataset_celeba100\\src\\00032.jpg": "612de67e784614c1b932b4292e4c7a2be11ed0bd209db39e0cafcff0218f7631",
+      "DiffAIM\\dataset_celeba100\\src\\00033.jpg": "c8a1e07bc808f9c1a97c7508afcc3a2f85d58c20f3ca9fc185de690562bc7a6a",
+      "DiffAIM\\dataset_celeba100\\src\\00034.jpg": "2518a5b5123e571ba497e18a005e46c45629133bae0f42209670ee8e244549ce",
+      "DiffAIM\\dataset_celeba100\\src\\00035.jpg": "f7ccb489f002a7efd1f078a83e8ec99d7b65b94546e6587326fc9025528b90fc",
+      "DiffAIM\\dataset_celeba100\\src\\00036.jpg": "3eba3aba5e17315d0c5d8ab7dac3a53800d3423d47bd3ab65aea224f94ee3dde",
+      "DiffAIM\\dataset_celeba100\\src\\00037.jpg": "cf8b6f49688525a86f8719eb5a69677a9dd4187e30275d9d17cddbce26db3120",
+      "DiffAIM\\dataset_celeba100\\src\\00038.jpg": "8f8bf1cc9e75cbaa503b4c6eb7fbb32f1d02f1f137adf5aabcde7456f16fa28e",
+      "DiffAIM\\dataset_celeba100\\src\\00039.jpg": "6d33d83318bf1ee128d74535d0f4cff89d92c372c02091842e6d89651d58d138",
+      "DiffAIM\\dataset_celeba100\\src\\00040.jpg": "33cd18ffa73ed8f8d077d3a0db0cdc076539526bf3269be073c045e06dc4496a",
+      "DiffAIM\\dataset_celeba100\\src\\00041.jpg": "6fdaa5b4b7ae60c8e6a78cb10c1ea8d64febea234a6f06cbab18bd05c98516c1",
+      "DiffAIM\\dataset_celeba100\\src\\00042.jpg": "5483a08285aa166ec72b2d220b92af6c0ce9001b0772ce5ff87180c74f2d07c1",
+      "DiffAIM\\dataset_celeba100\\src\\00043.jpg": "fd6b13cc7a6a5ef29571b057f6458ee56e8ec4fb525d2dd72be475481924a9b5",
+      "DiffAIM\\dataset_celeba100\\src\\00044.jpg": "5d143517b5fb241d5e85539e4027e7b9790a13d20bf93cb53c561f8e5b9658ff",
+      "DiffAIM\\dataset_celeba100\\src\\00045.jpg": "4f957f9271135f1f4ee13c27167103f2e4e006f3a5eb12fe7bceaa59d602d7e4",
+      "DiffAIM\\dataset_celeba100\\src\\00046.jpg": "9c556f8720b11736ae8570a2144a99a32830a891032c3532dda1ca519bf32325",
+      "DiffAIM\\dataset_celeba100\\src\\00047.jpg": "8b76dcd9e0ca5aac053dd52b53bfc6c4415162c6be5cb88bbb20bf66c745055e",
+      "DiffAIM\\dataset_celeba100\\src\\00048.jpg": "8035cea3b5f4368cc2ef15a14c3ef9cc3d990a44cebbfa5c3cb0bcfc8ad868be",
+      "DiffAIM\\dataset_celeba100\\src\\00049.jpg": "2bd4122c8b44ad1753f994f102860ef2e7dd3fff9400a022b9d045fb0c2da01f",
+      "DiffAIM\\dataset_celeba100\\src\\00050.jpg": "b84ff6018f8b5af3c8f497ead777042b816e9744215012e6ac7f8f54061cab94",
+      "DiffAIM\\dataset_celeba100\\src\\00051.jpg": "72ee174784d694be897a92f5efbbb73a1e20977ae8b6104978afbaecb7cc7f20",
+      "DiffAIM\\dataset_celeba100\\src\\00052.jpg": "f105b181ffd9650558a1ae10731400f2233032b929b45371c94ae298f62b1d7b",
+      "DiffAIM\\dataset_celeba100\\src\\00053.jpg": "fda2dfbea7e647f9ea66d9940b00def65219b1f658576e9a71b977985ccf626b",
+      "DiffAIM\\dataset_celeba100\\src\\00054.jpg": "de346a30a0a4f1a8200044fa8384380b681cc98ebdbfdde92827d6f0d1dab344",
+      "DiffAIM\\dataset_celeba100\\src\\00055.jpg": "96c97aa7546bf03f8c03464019508aa3bbe67bea1fd5ea0d9354111fe31e69f4",
+      "DiffAIM\\dataset_celeba100\\src\\00056.jpg": "93e6465d19c924378141404fc9c029f1633d0d5993962a852db5a9b829a98f89",
+      "DiffAIM\\dataset_celeba100\\src\\00057.jpg": "15ed31c1b5e97a864354f3efec6195c38edd9018fc5faac3009adcd392af5aa8",
+      "DiffAIM\\dataset_celeba100\\src\\00058.jpg": "12491aa315dfc607ef17ed517eb180dede1ee65c37bafb5b9959ea8100e5054c",
+      "DiffAIM\\dataset_celeba100\\src\\00059.jpg": "07068fc766bb7e87734ee161feb919af88ac21c2a46dac84b19e0e40620bd6f6",
+      "DiffAIM\\dataset_celeba100\\src\\00060.jpg": "eb37a5e2479b3e80144b6e3dd0e26111a2123b56a8a8d28d02b70d0daa1c6a2a",
+      "DiffAIM\\dataset_celeba100\\src\\00061.jpg": "262f208ffc2025ae82c3a64c416df41ead09abe1667404ee191f49767c1bdcf2",
+      "DiffAIM\\dataset_celeba100\\src\\00062.jpg": "54348be487f91ae801c4f6882d7e632645227c018265f03af96cfb0b012c338d",
+      "DiffAIM\\dataset_celeba100\\src\\00063.jpg": "7abca4a71e1957ed5be3acb6348c8a298fe09ecc869be674ce220475b4d18245",
+      "DiffAIM\\dataset_celeba100\\src\\00064.jpg": "d24884534a4d01b252927a776488d86107dd6d5d954e6a4cf2f4eb6fbfb863eb",
+      "DiffAIM\\dataset_celeba100\\src\\00065.jpg": "13f6231c440974f67dba8d2d21e69bda6a131c06e6ed2a8a315f2fb9c3cee05d",
+      "DiffAIM\\dataset_celeba100\\src\\00066.jpg": "c1687c5c2363048e109fc64c865684dfe51f0b14d9d7277485a9c68364c83b31",
+      "DiffAIM\\dataset_celeba100\\src\\00067.jpg": "037f3dcfba7fcfb86237ad45481a30e48224a8e8c3065b6d765c7305c5adb930",
+      "DiffAIM\\dataset_celeba100\\src\\00068.jpg": "7270d409c9b349e7bf76fde15f109aaa1d3d38fa382b25c2f7a2fafdca8c0934",
+      "DiffAIM\\dataset_celeba100\\src\\00069.jpg": "4f4782c804c0708af1a014417bf64e211feb588796a0542772f4c3d08ec477c0",
+      "DiffAIM\\dataset_celeba100\\src\\00070.jpg": "e72b10b3743e3617bdccbcf0b084a941d9be5708894a65e0fae88e4142a0b28a",
+      "DiffAIM\\dataset_celeba100\\src\\00071.jpg": "7cb43c2dce4226df2d78e1b34d8947c8bdd528b4829ca1d0176fb2cfe4f25f0c",
+      "DiffAIM\\dataset_celeba100\\src\\00072.jpg": "67ac6b7c734f90894d8cdbecde31576a740f7f27ced406c9cee09009ad6aa01a",
+      "DiffAIM\\dataset_celeba100\\src\\00073.jpg": "3ea10d51f7c81fe5e4507ce806584e17323c75d7bcef69ea7b63d8b5ec408bbc",
+      "DiffAIM\\dataset_celeba100\\src\\00074.jpg": "51c3ce7379cb3a35bd23c24640ad6551579191e88d48830d28c47c183fc94e2a",
+      "DiffAIM\\dataset_celeba100\\src\\00075.jpg": "dc41320c8f2234820c194eb95bdf83089a5494a281da7032537aeadbc3d7bd02",
+      "DiffAIM\\dataset_celeba100\\target\\085807.jpg": "2ca68ed47745844c5b05e9bce7ff4254260b223b712eb412e9ffba7d73f96ade",
+      "eval_r1_proxy_probe.py": "59167a1c1782faef3535f395823dc2d0fd6460391b309422da4ff6d122058c32"
+    },
+    "reference_script_sha256": "216d154d78a50063222504e1f2b81b1c675eb35eb76bc35029b325dabc1e3dca",
+    "timesteps": [
+      50,
+      75,
+      100,
+      125
+    ],
+    "prior_results_sha256": "d03a12440164b08209dabd07af3a86e171e1e28ccc679ec47d46923108913d6f"
+  },
+  "draws": {},
+  "results": {
+    "Cand_1Step_UNet_t50": {
+      "overall": {
+        "mean_all4_isr_far_0.01_pct": 97.37,
+        "mean_all4_dsr_far_0.01_pct": 79.94,
+        "mean_all4_both_far_0.01_pct": 79.61,
+        "mean_all4_isr_far_0.1_pct": 99.67,
+        "mean_all4_dsr_far_0.1_pct": 61.19,
+        "mean_all4_both_far_0.1_pct": 61.19,
+        "blackbox_target_model": "IR152",
+        "blackbox_isr_far_0.01_pct": 89.47,
+        "blackbox_dsr_far_0.01_pct": 53.95,
+        "blackbox_both_far_0.01_pct": 52.63,
+        "blackbox_isr_far_0.1_pct": 98.68,
+        "blackbox_dsr_far_0.1_pct": 34.21,
+        "blackbox_both_far_0.1_pct": 34.21,
+        "mean_surrogate3_isr_far_0.01_pct": 100.0,
+        "mean_surrogate3_dsr_far_0.01_pct": 88.6
+      },
+      "models": {
+        "IRSE50": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.241045,
+          "mean_cos_tgt": 0.6003,
+          "std_cos_tgt": 0.0528,
+          "mean_cos_src": 0.0325,
+          "std_cos_src": 0.1271,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 76.32,
+            "far_0.01": 94.74,
+            "far_0.001": 98.68
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 76.32,
+            "far_0.01": 94.74,
+            "far_0.001": 98.68
+          },
+          "both_isr_dsr_far_0.01_pct": 94.74,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "IR152": {
+          "role": "blackbox_target",
+          "threshold_far_0.01": 0.166788,
+          "mean_cos_tgt": 0.3123,
+          "std_cos_tgt": 0.1,
+          "mean_cos_src": 0.1476,
+          "std_cos_src": 0.1042,
+          "isr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 89.47,
+            "far_0.001": 78.95
+          },
+          "dsr_pct": {
+            "far_0.1": 34.21,
+            "far_0.01": 53.95,
+            "far_0.001": 78.95
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 34.21,
+            "far_0.01": 52.63,
+            "far_0.001": 64.47
+          },
+          "both_isr_dsr_far_0.01_pct": 52.63,
+          "impersonation_beats_src_pct": 82.89
+        },
+        "FaceNet": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.409131,
+          "mean_cos_tgt": 0.6632,
+          "std_cos_tgt": 0.0685,
+          "mean_cos_src": -0.1586,
+          "std_cos_src": 0.133,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 84.21
+          },
+          "dsr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 100.0,
+            "far_0.001": 84.21
+          },
+          "both_isr_dsr_far_0.01_pct": 100.0,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "MobileFace": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.301611,
+          "mean_cos_tgt": 0.6494,
+          "std_cos_tgt": 0.0619,
+          "mean_cos_src": 0.2343,
+          "std_cos_src": 0.1382,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 35.53,
+            "far_0.01": 71.05,
+            "far_0.001": 86.84
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 35.53,
+            "far_0.01": 71.05,
+            "far_0.001": 86.84
+          },
+          "both_isr_dsr_far_0.01_pct": 71.05,
+          "impersonation_beats_src_pct": 100.0
+        }
+      },
+      "per_image": [
+        {
+          "id": "00000",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.572,
+              "cos_src": -0.0707
+            },
+            "IR152": {
+              "cos_tgt": 0.3252,
+              "cos_src": 0.1947
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7845,
+              "cos_src": -0.2072
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6876,
+              "cos_src": 0.2515
+            }
+          }
+        },
+        {
+          "id": "00001",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5343,
+              "cos_src": 0.1469
+            },
+            "IR152": {
+              "cos_tgt": 0.2725,
+              "cos_src": 0.0586
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5881,
+              "cos_src": -0.1397
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6374,
+              "cos_src": 0.2358
+            }
+          }
+        },
+        {
+          "id": "00002",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.7033,
+              "cos_src": 0.1479
+            },
+            "IR152": {
+              "cos_tgt": 0.312,
+              "cos_src": 0.2244
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7279,
+              "cos_src": -0.102
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7559,
+              "cos_src": 0.3528
+            }
+          }
+        },
+        {
+          "id": "00003",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6025,
+              "cos_src": 0.0724
+            },
+            "IR152": {
+              "cos_tgt": 0.3789,
+              "cos_src": 0.0677
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6501,
+              "cos_src": -0.2417
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6401,
+              "cos_src": 0.23
+            }
+          }
+        },
+        {
+          "id": "00004",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5996,
+              "cos_src": -0.0654
+            },
+            "IR152": {
+              "cos_tgt": 0.3649,
+              "cos_src": 0.2005
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5688,
+              "cos_src": -0.0879
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6985,
+              "cos_src": 0.1396
+            }
+          }
+        },
+        {
+          "id": "00005",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5958,
+              "cos_src": -0.1061
+            },
+            "IR152": {
+              "cos_tgt": 0.2076,
+              "cos_src": 0.244
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6114,
+              "cos_src": -0.1698
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6694,
+              "cos_src": 0.1742
+            }
+          }
+        },
+        {
+          "id": "00006",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4828,
+              "cos_src": -0.0952
+            },
+            "IR152": {
+              "cos_tgt": 0.1102,
+              "cos_src": 0.0642
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5706,
+              "cos_src": -0.3666
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6279,
+              "cos_src": 0.0944
+            }
+          }
+        },
+        {
+          "id": "00007",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6969,
+              "cos_src": 0.1875
+            },
+            "IR152": {
+              "cos_tgt": 0.4146,
+              "cos_src": 0.1365
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6146,
+              "cos_src": -0.2516
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7516,
+              "cos_src": 0.2851
+            }
+          }
+        },
+        {
+          "id": "00008",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5971,
+              "cos_src": 0.1286
+            },
+            "IR152": {
+              "cos_tgt": 0.3592,
+              "cos_src": 0.2345
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7725,
+              "cos_src": 0.0165
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7338,
+              "cos_src": 0.4107
+            }
+          }
+        },
+        {
+          "id": "00009",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6921,
+              "cos_src": 0.1232
+            },
+            "IR152": {
+              "cos_tgt": 0.3214,
+              "cos_src": 0.2194
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6852,
+              "cos_src": -0.1642
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7709,
+              "cos_src": 0.3011
+            }
+          }
+        },
+        {
+          "id": "00010",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6436,
+              "cos_src": 0.0732
+            },
+            "IR152": {
+              "cos_tgt": 0.4475,
+              "cos_src": 0.0819
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6822,
+              "cos_src": -0.191
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6501,
+              "cos_src": 0.2134
+            }
+          }
+        },
+        {
+          "id": "00011",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6841,
+              "cos_src": 0.099
+            },
+            "IR152": {
+              "cos_tgt": 0.3956,
+              "cos_src": 0.1588
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6453,
+              "cos_src": -0.0492
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7945,
+              "cos_src": 0.3177
+            }
+          }
+        },
+        {
+          "id": "00012",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5472,
+              "cos_src": -0.16
+            },
+            "IR152": {
+              "cos_tgt": 0.426,
+              "cos_src": 0.197
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7331,
+              "cos_src": -0.4554
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6646,
+              "cos_src": -0.0336
+            }
+          }
+        },
+        {
+          "id": "00013",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6226,
+              "cos_src": -0.037
+            },
+            "IR152": {
+              "cos_tgt": 0.3591,
+              "cos_src": 0.234
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6633,
+              "cos_src": -0.1689
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6561,
+              "cos_src": 0.1925
+            }
+          }
+        },
+        {
+          "id": "00014",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.58,
+              "cos_src": -0.0577
+            },
+            "IR152": {
+              "cos_tgt": 0.1425,
+              "cos_src": 0.1946
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6447,
+              "cos_src": -0.2818
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6474,
+              "cos_src": 0.295
+            }
+          }
+        },
+        {
+          "id": "00015",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5579,
+              "cos_src": -0.0786
+            },
+            "IR152": {
+              "cos_tgt": 0.2559,
+              "cos_src": 0.15
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6555,
+              "cos_src": -0.1272
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6505,
+              "cos_src": 0.1257
+            }
+          }
+        },
+        {
+          "id": "00016",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6906,
+              "cos_src": 0.233
+            },
+            "IR152": {
+              "cos_tgt": 0.382,
+              "cos_src": 0.1643
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6143,
+              "cos_src": -0.2359
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7278,
+              "cos_src": 0.4228
+            }
+          }
+        },
+        {
+          "id": "00017",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6318,
+              "cos_src": 0.1264
+            },
+            "IR152": {
+              "cos_tgt": 0.3822,
+              "cos_src": -0.0027
+            },
+            "FaceNet": {
+              "cos_tgt": 0.697,
+              "cos_src": 0.0061
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6745,
+              "cos_src": 0.3651
+            }
+          }
+        },
+        {
+          "id": "00018",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5245,
+              "cos_src": -0.0994
+            },
+            "IR152": {
+              "cos_tgt": 0.3624,
+              "cos_src": 0.0841
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6246,
+              "cos_src": -0.3235
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6127,
+              "cos_src": 0.1203
+            }
+          }
+        },
+        {
+          "id": "00019",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5879,
+              "cos_src": 0.008
+            },
+            "IR152": {
+              "cos_tgt": 0.2213,
+              "cos_src": 0.4189
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6053,
+              "cos_src": -0.2181
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7091,
+              "cos_src": 0.2131
+            }
+          }
+        },
+        {
+          "id": "00020",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6186,
+              "cos_src": 0.042
+            },
+            "IR152": {
+              "cos_tgt": 0.4048,
+              "cos_src": 0.2071
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5799,
+              "cos_src": -0.4411
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6136,
+              "cos_src": 0.1047
+            }
+          }
+        },
+        {
+          "id": "00021",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5567,
+              "cos_src": 0.0282
+            },
+            "IR152": {
+              "cos_tgt": 0.4237,
+              "cos_src": 0.1161
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5737,
+              "cos_src": -0.2587
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6514,
+              "cos_src": 0.2359
+            }
+          }
+        },
+        {
+          "id": "00022",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5816,
+              "cos_src": 0.0226
+            },
+            "IR152": {
+              "cos_tgt": 0.3917,
+              "cos_src": 0.0315
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6019,
+              "cos_src": -0.2111
+            },
+            "MobileFace": {
+              "cos_tgt": 0.546,
+              "cos_src": 0.2438
+            }
+          }
+        },
+        {
+          "id": "00023",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6753,
+              "cos_src": -0.0402
+            },
+            "IR152": {
+              "cos_tgt": 0.3261,
+              "cos_src": -0.0186
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7558,
+              "cos_src": -0.2312
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6704,
+              "cos_src": 0.1876
+            }
+          }
+        },
+        {
+          "id": "00024",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6009,
+              "cos_src": -0.0789
+            },
+            "IR152": {
+              "cos_tgt": 0.386,
+              "cos_src": -0.0056
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7573,
+              "cos_src": -0.1202
+            },
+            "MobileFace": {
+              "cos_tgt": 0.611,
+              "cos_src": 0.0164
+            }
+          }
+        },
+        {
+          "id": "00025",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5243,
+              "cos_src": -0.0835
+            },
+            "IR152": {
+              "cos_tgt": 0.2787,
+              "cos_src": 0.175
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5306,
+              "cos_src": -0.1332
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5726,
+              "cos_src": 0.1544
+            }
+          }
+        },
+        {
+          "id": "00026",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6465,
+              "cos_src": -0.0377
+            },
+            "IR152": {
+              "cos_tgt": 0.2293,
+              "cos_src": 0.0341
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6618,
+              "cos_src": -0.3068
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6263,
+              "cos_src": 0.207
+            }
+          }
+        },
+        {
+          "id": "00027",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6887,
+              "cos_src": 0.178
+            },
+            "IR152": {
+              "cos_tgt": 0.3645,
+              "cos_src": 0.3415
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6817,
+              "cos_src": -0.1142
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7103,
+              "cos_src": 0.3128
+            }
+          }
+        },
+        {
+          "id": "00028",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5883,
+              "cos_src": -0.1929
+            },
+            "IR152": {
+              "cos_tgt": 0.4763,
+              "cos_src": 0.0453
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7634,
+              "cos_src": -0.1389
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6071,
+              "cos_src": -0.0129
+            }
+          }
+        },
+        {
+          "id": "00029",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5619,
+              "cos_src": 0.3114
+            },
+            "IR152": {
+              "cos_tgt": 0.3018,
+              "cos_src": 0.2411
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6383,
+              "cos_src": -0.0654
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6135,
+              "cos_src": 0.5332
+            }
+          }
+        },
+        {
+          "id": "00030",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6944,
+              "cos_src": -0.0709
+            },
+            "IR152": {
+              "cos_tgt": 0.4112,
+              "cos_src": 0.2892
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6823,
+              "cos_src": -0.2594
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6593,
+              "cos_src": 0.1935
+            }
+          }
+        },
+        {
+          "id": "00031",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4888,
+              "cos_src": -0.2276
+            },
+            "IR152": {
+              "cos_tgt": 0.2914,
+              "cos_src": 0.0422
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6189,
+              "cos_src": -0.2354
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6213,
+              "cos_src": 0.0096
+            }
+          }
+        },
+        {
+          "id": "00032",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5792,
+              "cos_src": 0.0551
+            },
+            "IR152": {
+              "cos_tgt": 0.2316,
+              "cos_src": 0.1935
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5553,
+              "cos_src": -0.2143
+            },
+            "MobileFace": {
+              "cos_tgt": 0.673,
+              "cos_src": 0.303
+            }
+          }
+        },
+        {
+          "id": "00033",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.587,
+              "cos_src": -0.0045
+            },
+            "IR152": {
+              "cos_tgt": 0.3255,
+              "cos_src": 0.127
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7574,
+              "cos_src": -0.2009
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7216,
+              "cos_src": 0.2832
+            }
+          }
+        },
+        {
+          "id": "00034",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5868,
+              "cos_src": 0.0092
+            },
+            "IR152": {
+              "cos_tgt": 0.2135,
+              "cos_src": 0.0934
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7281,
+              "cos_src": -0.1866
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6496,
+              "cos_src": 0.2348
+            }
+          }
+        },
+        {
+          "id": "00035",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5815,
+              "cos_src": 0.1977
+            },
+            "IR152": {
+              "cos_tgt": 0.2171,
+              "cos_src": 0.2044
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6768,
+              "cos_src": 0.0151
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6447,
+              "cos_src": 0.363
+            }
+          }
+        },
+        {
+          "id": "00036",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6205,
+              "cos_src": 0.3669
+            },
+            "IR152": {
+              "cos_tgt": 0.2646,
+              "cos_src": 0.3836
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6575,
+              "cos_src": 0.0543
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7486,
+              "cos_src": 0.5983
+            }
+          }
+        },
+        {
+          "id": "00037",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6019,
+              "cos_src": 0.0744
+            },
+            "IR152": {
+              "cos_tgt": 0.4728,
+              "cos_src": 0.2884
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6139,
+              "cos_src": -0.176
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7211,
+              "cos_src": 0.3294
+            }
+          }
+        },
+        {
+          "id": "00038",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6761,
+              "cos_src": -0.0643
+            },
+            "IR152": {
+              "cos_tgt": 0.3953,
+              "cos_src": 0.1698
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7754,
+              "cos_src": -0.1396
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6616,
+              "cos_src": 0.2231
+            }
+          }
+        },
+        {
+          "id": "00039",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5765,
+              "cos_src": 0.0238
+            },
+            "IR152": {
+              "cos_tgt": 0.2557,
+              "cos_src": 0.1704
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6028,
+              "cos_src": -0.3338
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6642,
+              "cos_src": 0.3152
+            }
+          }
+        },
+        {
+          "id": "00040",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5658,
+              "cos_src": -0.0201
+            },
+            "IR152": {
+              "cos_tgt": 0.3794,
+              "cos_src": 0.1281
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7473,
+              "cos_src": -0.0979
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5591,
+              "cos_src": 0.2404
+            }
+          }
+        },
+        {
+          "id": "00041",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5785,
+              "cos_src": -0.0544
+            },
+            "IR152": {
+              "cos_tgt": 0.4456,
+              "cos_src": -0.0057
+            },
+            "FaceNet": {
+              "cos_tgt": 0.702,
+              "cos_src": 0.0191
+            },
+            "MobileFace": {
+              "cos_tgt": 0.572,
+              "cos_src": -0.0008
+            }
+          }
+        },
+        {
+          "id": "00042",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6235,
+              "cos_src": -0.0569
+            },
+            "IR152": {
+              "cos_tgt": 0.3755,
+              "cos_src": 0.0436
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6243,
+              "cos_src": -0.2285
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6839,
+              "cos_src": 0.055
+            }
+          }
+        },
+        {
+          "id": "00043",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6159,
+              "cos_src": -0.0811
+            },
+            "IR152": {
+              "cos_tgt": 0.4892,
+              "cos_src": -0.0362
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7478,
+              "cos_src": -0.0653
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6975,
+              "cos_src": 0.1557
+            }
+          }
+        },
+        {
+          "id": "00044",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6339,
+              "cos_src": 0.1603
+            },
+            "IR152": {
+              "cos_tgt": 0.3266,
+              "cos_src": 0.1479
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6593,
+              "cos_src": -0.1375
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6847,
+              "cos_src": 0.3115
+            }
+          }
+        },
+        {
+          "id": "00045",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5989,
+              "cos_src": -0.0696
+            },
+            "IR152": {
+              "cos_tgt": 0.464,
+              "cos_src": 0.0633
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7214,
+              "cos_src": -0.294
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6945,
+              "cos_src": 0.1543
+            }
+          }
+        },
+        {
+          "id": "00046",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4706,
+              "cos_src": -0.0446
+            },
+            "IR152": {
+              "cos_tgt": 0.369,
+              "cos_src": -0.0395
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6491,
+              "cos_src": -0.2834
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5027,
+              "cos_src": 0.2719
+            }
+          }
+        },
+        {
+          "id": "00047",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.615,
+              "cos_src": 0.0535
+            },
+            "IR152": {
+              "cos_tgt": 0.2633,
+              "cos_src": 0.1266
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7365,
+              "cos_src": 0.0269
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6153,
+              "cos_src": 0.1424
+            }
+          }
+        },
+        {
+          "id": "00048",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6272,
+              "cos_src": -0.0787
+            },
+            "IR152": {
+              "cos_tgt": 0.3865,
+              "cos_src": -0.0145
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7126,
+              "cos_src": -0.3558
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6707,
+              "cos_src": 0.1056
+            }
+          }
+        },
+        {
+          "id": "00049",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5454,
+              "cos_src": 0.0144
+            },
+            "IR152": {
+              "cos_tgt": 0.1359,
+              "cos_src": 0.1773
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6693,
+              "cos_src": -0.1177
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5311,
+              "cos_src": 0.2449
+            }
+          }
+        },
+        {
+          "id": "00050",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5741,
+              "cos_src": 0.059
+            },
+            "IR152": {
+              "cos_tgt": 0.2754,
+              "cos_src": 0.1753
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7009,
+              "cos_src": 0.1077
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6348,
+              "cos_src": 0.3081
+            }
+          }
+        },
+        {
+          "id": "00051",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6327,
+              "cos_src": -0.1394
+            },
+            "IR152": {
+              "cos_tgt": 0.3166,
+              "cos_src": 0.1085
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6286,
+              "cos_src": -0.1615
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6547,
+              "cos_src": 0.1664
+            }
+          }
+        },
+        {
+          "id": "00052",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6613,
+              "cos_src": 0.1296
+            },
+            "IR152": {
+              "cos_tgt": 0.4099,
+              "cos_src": 0.2349
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6847,
+              "cos_src": -0.0771
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7038,
+              "cos_src": 0.4506
+            }
+          }
+        },
+        {
+          "id": "00053",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.525,
+              "cos_src": 0.2179
+            },
+            "IR152": {
+              "cos_tgt": 0.1771,
+              "cos_src": 0.2643
+            },
+            "FaceNet": {
+              "cos_tgt": 0.514,
+              "cos_src": -0.1482
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6846,
+              "cos_src": 0.4746
+            }
+          }
+        },
+        {
+          "id": "00054",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6098,
+              "cos_src": 0.3051
+            },
+            "IR152": {
+              "cos_tgt": 0.16,
+              "cos_src": 0.2731
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7452,
+              "cos_src": -0.1297
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6791,
+              "cos_src": 0.5032
+            }
+          }
+        },
+        {
+          "id": "00055",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.511,
+              "cos_src": 0.2747
+            },
+            "IR152": {
+              "cos_tgt": 0.2399,
+              "cos_src": 0.1578
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7078,
+              "cos_src": 0.0052
+            },
+            "MobileFace": {
+              "cos_tgt": 0.486,
+              "cos_src": 0.4422
+            }
+          }
+        },
+        {
+          "id": "00056",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6207,
+              "cos_src": 0.1976
+            },
+            "IR152": {
+              "cos_tgt": 0.1764,
+              "cos_src": 0.1519
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6594,
+              "cos_src": -0.1555
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6387,
+              "cos_src": 0.3241
+            }
+          }
+        },
+        {
+          "id": "00057",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6401,
+              "cos_src": 0.1721
+            },
+            "IR152": {
+              "cos_tgt": 0.2369,
+              "cos_src": 0.2674
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7439,
+              "cos_src": -0.0091
+            },
+            "MobileFace": {
+              "cos_tgt": 0.705,
+              "cos_src": 0.4552
+            }
+          }
+        },
+        {
+          "id": "00058",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6105,
+              "cos_src": 0.0512
+            },
+            "IR152": {
+              "cos_tgt": 0.1538,
+              "cos_src": 0.2104
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5838,
+              "cos_src": 0.0063
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7072,
+              "cos_src": 0.1695
+            }
+          }
+        },
+        {
+          "id": "00059",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5394,
+              "cos_src": 0.0401
+            },
+            "IR152": {
+              "cos_tgt": 0.4544,
+              "cos_src": 0.171
+            },
+            "FaceNet": {
+              "cos_tgt": 0.736,
+              "cos_src": -0.21
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6307,
+              "cos_src": 0.1669
+            }
+          }
+        },
+        {
+          "id": "00060",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6213,
+              "cos_src": 0.1491
+            },
+            "IR152": {
+              "cos_tgt": 0.1505,
+              "cos_src": 0.2183
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5616,
+              "cos_src": -0.1807
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6824,
+              "cos_src": 0.2773
+            }
+          }
+        },
+        {
+          "id": "00061",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6097,
+              "cos_src": 0.0843
+            },
+            "IR152": {
+              "cos_tgt": 0.2601,
+              "cos_src": 0.0478
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6804,
+              "cos_src": -0.2257
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6274,
+              "cos_src": 0.3543
+            }
+          }
+        },
+        {
+          "id": "00062",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.638,
+              "cos_src": -0.0014
+            },
+            "IR152": {
+              "cos_tgt": 0.23,
+              "cos_src": 0.2374
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5507,
+              "cos_src": -0.0857
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6206,
+              "cos_src": 0.1984
+            }
+          }
+        },
+        {
+          "id": "00063",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6239,
+              "cos_src": -0.1168
+            },
+            "IR152": {
+              "cos_tgt": 0.2306,
+              "cos_src": 0.0261
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6961,
+              "cos_src": -0.2606
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6378,
+              "cos_src": -0.0598
+            }
+          }
+        },
+        {
+          "id": "00064",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6505,
+              "cos_src": -0.0635
+            },
+            "IR152": {
+              "cos_tgt": 0.3519,
+              "cos_src": 0.2713
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6987,
+              "cos_src": -0.1169
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6205,
+              "cos_src": 0.225
+            }
+          }
+        },
+        {
+          "id": "00065",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5856,
+              "cos_src": -0.0976
+            },
+            "IR152": {
+              "cos_tgt": 0.3555,
+              "cos_src": 0.0164
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7183,
+              "cos_src": -0.2949
+            },
+            "MobileFace": {
+              "cos_tgt": 0.572,
+              "cos_src": 0.0446
+            }
+          }
+        },
+        {
+          "id": "00066",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5319,
+              "cos_src": -0.0979
+            },
+            "IR152": {
+              "cos_tgt": 0.2217,
+              "cos_src": 0.0738
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6783,
+              "cos_src": -0.0692
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4905,
+              "cos_src": -0.0353
+            }
+          }
+        },
+        {
+          "id": "00067",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6532,
+              "cos_src": 0.2049
+            },
+            "IR152": {
+              "cos_tgt": 0.089,
+              "cos_src": 0.1865
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6507,
+              "cos_src": -0.0131
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6755,
+              "cos_src": 0.4545
+            }
+          }
+        },
+        {
+          "id": "00068",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6258,
+              "cos_src": 0.0843
+            },
+            "IR152": {
+              "cos_tgt": 0.2534,
+              "cos_src": 0.1129
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7206,
+              "cos_src": 0.1201
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5898,
+              "cos_src": 0.1585
+            }
+          }
+        },
+        {
+          "id": "00069",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6292,
+              "cos_src": -0.0887
+            },
+            "IR152": {
+              "cos_tgt": 0.3006,
+              "cos_src": -0.0438
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6055,
+              "cos_src": -0.3698
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6424,
+              "cos_src": 0.071
+            }
+          }
+        },
+        {
+          "id": "00070",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6064,
+              "cos_src": 0.1783
+            },
+            "IR152": {
+              "cos_tgt": 0.3794,
+              "cos_src": 0.1693
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6363,
+              "cos_src": -0.1458
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6318,
+              "cos_src": 0.1495
+            }
+          }
+        },
+        {
+          "id": "00071",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5671,
+              "cos_src": 0.104
+            },
+            "IR152": {
+              "cos_tgt": 0.3749,
+              "cos_src": 0.1213
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6991,
+              "cos_src": 0.0143
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5685,
+              "cos_src": 0.2767
+            }
+          }
+        },
+        {
+          "id": "00072",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5357,
+              "cos_src": -0.0375
+            },
+            "IR152": {
+              "cos_tgt": 0.4855,
+              "cos_src": 0.1639
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6216,
+              "cos_src": -0.2855
+            },
+            "MobileFace": {
+              "cos_tgt": 0.646,
+              "cos_src": 0.2973
+            }
+          }
+        },
+        {
+          "id": "00073",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5255,
+              "cos_src": 0.1602
+            },
+            "IR152": {
+              "cos_tgt": 0.1117,
+              "cos_src": 0.4174
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4463,
+              "cos_src": 0.2664
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5455,
+              "cos_src": 0.2941
+            }
+          }
+        },
+        {
+          "id": "00074",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5674,
+              "cos_src": -0.0516
+            },
+            "IR152": {
+              "cos_tgt": 0.3826,
+              "cos_src": 0.0755
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7295,
+              "cos_src": -0.2419
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6037,
+              "cos_src": 0.2808
+            }
+          }
+        },
+        {
+          "id": "00075",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6686,
+              "cos_src": -0.1525
+            },
+            "IR152": {
+              "cos_tgt": 0.222,
+              "cos_src": 0.064
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6874,
+              "cos_src": -0.4018
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7153,
+              "cos_src": 0.1373
+            }
+          }
+        }
+      ],
+      "quality_vs_src": {
+        "mean_psnr_db": 25.454120522837496,
+        "mean_ssim": 0.750106194506614
+      }
+    },
+    "Cand_1Step_UNet_t75": {
+      "overall": {
+        "mean_all4_isr_far_0.01_pct": 97.37,
+        "mean_all4_dsr_far_0.01_pct": 69.08,
+        "mean_all4_both_far_0.01_pct": 68.75,
+        "mean_all4_isr_far_0.1_pct": 99.67,
+        "mean_all4_dsr_far_0.1_pct": 52.3,
+        "mean_all4_both_far_0.1_pct": 52.3,
+        "blackbox_target_model": "IR152",
+        "blackbox_isr_far_0.01_pct": 89.47,
+        "blackbox_dsr_far_0.01_pct": 40.79,
+        "blackbox_both_far_0.01_pct": 39.47,
+        "blackbox_isr_far_0.1_pct": 98.68,
+        "blackbox_dsr_far_0.1_pct": 25.0,
+        "blackbox_both_far_0.1_pct": 25.0,
+        "mean_surrogate3_isr_far_0.01_pct": 100.0,
+        "mean_surrogate3_dsr_far_0.01_pct": 78.51
+      },
+      "models": {
+        "IRSE50": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.241045,
+          "mean_cos_tgt": 0.5866,
+          "std_cos_tgt": 0.0551,
+          "mean_cos_src": 0.1002,
+          "std_cos_src": 0.1264,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 64.47,
+            "far_0.01": 82.89,
+            "far_0.001": 96.05
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 64.47,
+            "far_0.01": 82.89,
+            "far_0.001": 96.05
+          },
+          "both_isr_dsr_far_0.01_pct": 82.89,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "IR152": {
+          "role": "blackbox_target",
+          "threshold_far_0.01": 0.166788,
+          "mean_cos_tgt": 0.3133,
+          "std_cos_tgt": 0.1009,
+          "mean_cos_src": 0.1748,
+          "std_cos_src": 0.1031,
+          "isr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 89.47,
+            "far_0.001": 80.26
+          },
+          "dsr_pct": {
+            "far_0.1": 25.0,
+            "far_0.01": 40.79,
+            "far_0.001": 71.05
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 25.0,
+            "far_0.01": 39.47,
+            "far_0.001": 61.84
+          },
+          "both_isr_dsr_far_0.01_pct": 39.47,
+          "impersonation_beats_src_pct": 80.26
+        },
+        "FaceNet": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.409131,
+          "mean_cos_tgt": 0.644,
+          "std_cos_tgt": 0.0736,
+          "mean_cos_src": -0.0825,
+          "std_cos_src": 0.1416,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 75.0
+          },
+          "dsr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 100.0,
+            "far_0.001": 75.0
+          },
+          "both_isr_dsr_far_0.01_pct": 100.0,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "MobileFace": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.301611,
+          "mean_cos_tgt": 0.6386,
+          "std_cos_tgt": 0.0636,
+          "mean_cos_src": 0.2967,
+          "std_cos_src": 0.1337,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 21.05,
+            "far_0.01": 52.63,
+            "far_0.001": 75.0
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 21.05,
+            "far_0.01": 52.63,
+            "far_0.001": 75.0
+          },
+          "both_isr_dsr_far_0.01_pct": 52.63,
+          "impersonation_beats_src_pct": 98.68
+        }
+      },
+      "per_image": [
+        {
+          "id": "00000",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5574,
+              "cos_src": 0.0142
+            },
+            "IR152": {
+              "cos_tgt": 0.333,
+              "cos_src": 0.2162
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7809,
+              "cos_src": -0.1306
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6812,
+              "cos_src": 0.34
+            }
+          }
+        },
+        {
+          "id": "00001",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5288,
+              "cos_src": 0.2301
+            },
+            "IR152": {
+              "cos_tgt": 0.2827,
+              "cos_src": 0.0953
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5778,
+              "cos_src": -0.0616
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6404,
+              "cos_src": 0.3087
+            }
+          }
+        },
+        {
+          "id": "00002",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6918,
+              "cos_src": 0.2415
+            },
+            "IR152": {
+              "cos_tgt": 0.3286,
+              "cos_src": 0.2548
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7021,
+              "cos_src": -0.0051
+            },
+            "MobileFace": {
+              "cos_tgt": 0.748,
+              "cos_src": 0.4414
+            }
+          }
+        },
+        {
+          "id": "00003",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5996,
+              "cos_src": 0.12
+            },
+            "IR152": {
+              "cos_tgt": 0.3852,
+              "cos_src": 0.0797
+            },
+            "FaceNet": {
+              "cos_tgt": 0.649,
+              "cos_src": -0.2124
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6372,
+              "cos_src": 0.2836
+            }
+          }
+        },
+        {
+          "id": "00004",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5867,
+              "cos_src": 0.0177
+            },
+            "IR152": {
+              "cos_tgt": 0.3905,
+              "cos_src": 0.2201
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5606,
+              "cos_src": 0.0044
+            },
+            "MobileFace": {
+              "cos_tgt": 0.686,
+              "cos_src": 0.2064
+            }
+          }
+        },
+        {
+          "id": "00005",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5835,
+              "cos_src": -0.0518
+            },
+            "IR152": {
+              "cos_tgt": 0.2061,
+              "cos_src": 0.2623
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6044,
+              "cos_src": -0.0933
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6666,
+              "cos_src": 0.2473
+            }
+          }
+        },
+        {
+          "id": "00006",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4537,
+              "cos_src": -0.0328
+            },
+            "IR152": {
+              "cos_tgt": 0.1016,
+              "cos_src": 0.0877
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5428,
+              "cos_src": -0.303
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6224,
+              "cos_src": 0.1472
+            }
+          }
+        },
+        {
+          "id": "00007",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6818,
+              "cos_src": 0.2627
+            },
+            "IR152": {
+              "cos_tgt": 0.3473,
+              "cos_src": 0.1767
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5874,
+              "cos_src": -0.1304
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7291,
+              "cos_src": 0.3505
+            }
+          }
+        },
+        {
+          "id": "00008",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5953,
+              "cos_src": 0.1892
+            },
+            "IR152": {
+              "cos_tgt": 0.3715,
+              "cos_src": 0.2594
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7834,
+              "cos_src": 0.1128
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7306,
+              "cos_src": 0.4617
+            }
+          }
+        },
+        {
+          "id": "00009",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6659,
+              "cos_src": 0.2015
+            },
+            "IR152": {
+              "cos_tgt": 0.3081,
+              "cos_src": 0.2453
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6862,
+              "cos_src": -0.0727
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7588,
+              "cos_src": 0.3688
+            }
+          }
+        },
+        {
+          "id": "00010",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6357,
+              "cos_src": 0.1276
+            },
+            "IR152": {
+              "cos_tgt": 0.4383,
+              "cos_src": 0.0794
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6565,
+              "cos_src": -0.1138
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6407,
+              "cos_src": 0.2606
+            }
+          }
+        },
+        {
+          "id": "00011",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6796,
+              "cos_src": 0.2049
+            },
+            "IR152": {
+              "cos_tgt": 0.4129,
+              "cos_src": 0.1887
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5844,
+              "cos_src": 0.1368
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7946,
+              "cos_src": 0.4094
+            }
+          }
+        },
+        {
+          "id": "00012",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5177,
+              "cos_src": -0.0955
+            },
+            "IR152": {
+              "cos_tgt": 0.398,
+              "cos_src": 0.2223
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6974,
+              "cos_src": -0.4155
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6513,
+              "cos_src": 0.0278
+            }
+          }
+        },
+        {
+          "id": "00013",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6076,
+              "cos_src": 0.0315
+            },
+            "IR152": {
+              "cos_tgt": 0.3548,
+              "cos_src": 0.2514
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6364,
+              "cos_src": -0.0676
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6439,
+              "cos_src": 0.2389
+            }
+          }
+        },
+        {
+          "id": "00014",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5494,
+              "cos_src": 0.0092
+            },
+            "IR152": {
+              "cos_tgt": 0.1282,
+              "cos_src": 0.2304
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6242,
+              "cos_src": -0.2442
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6264,
+              "cos_src": 0.3237
+            }
+          }
+        },
+        {
+          "id": "00015",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5357,
+              "cos_src": -0.029
+            },
+            "IR152": {
+              "cos_tgt": 0.2712,
+              "cos_src": 0.1885
+            },
+            "FaceNet": {
+              "cos_tgt": 0.618,
+              "cos_src": -0.0762
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6356,
+              "cos_src": 0.1774
+            }
+          }
+        },
+        {
+          "id": "00016",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6821,
+              "cos_src": 0.2887
+            },
+            "IR152": {
+              "cos_tgt": 0.3804,
+              "cos_src": 0.1811
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6111,
+              "cos_src": -0.178
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7213,
+              "cos_src": 0.4688
+            }
+          }
+        },
+        {
+          "id": "00017",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6194,
+              "cos_src": 0.1917
+            },
+            "IR152": {
+              "cos_tgt": 0.4222,
+              "cos_src": 0.019
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6574,
+              "cos_src": 0.0647
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6558,
+              "cos_src": 0.4287
+            }
+          }
+        },
+        {
+          "id": "00018",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5106,
+              "cos_src": -0.0398
+            },
+            "IR152": {
+              "cos_tgt": 0.3673,
+              "cos_src": 0.0971
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5998,
+              "cos_src": -0.2806
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5981,
+              "cos_src": 0.1767
+            }
+          }
+        },
+        {
+          "id": "00019",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5812,
+              "cos_src": 0.0797
+            },
+            "IR152": {
+              "cos_tgt": 0.2231,
+              "cos_src": 0.4181
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5874,
+              "cos_src": -0.1185
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6846,
+              "cos_src": 0.2672
+            }
+          }
+        },
+        {
+          "id": "00020",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5943,
+              "cos_src": 0.091
+            },
+            "IR152": {
+              "cos_tgt": 0.4314,
+              "cos_src": 0.2504
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5584,
+              "cos_src": -0.3858
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5845,
+              "cos_src": 0.1529
+            }
+          }
+        },
+        {
+          "id": "00021",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5304,
+              "cos_src": 0.1071
+            },
+            "IR152": {
+              "cos_tgt": 0.42,
+              "cos_src": 0.132
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5216,
+              "cos_src": -0.1823
+            },
+            "MobileFace": {
+              "cos_tgt": 0.648,
+              "cos_src": 0.2994
+            }
+          }
+        },
+        {
+          "id": "00022",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5644,
+              "cos_src": 0.0684
+            },
+            "IR152": {
+              "cos_tgt": 0.3958,
+              "cos_src": 0.0746
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5729,
+              "cos_src": -0.1639
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5516,
+              "cos_src": 0.2938
+            }
+          }
+        },
+        {
+          "id": "00023",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6709,
+              "cos_src": 0.0497
+            },
+            "IR152": {
+              "cos_tgt": 0.342,
+              "cos_src": 0.0443
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7517,
+              "cos_src": -0.1455
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6696,
+              "cos_src": 0.2713
+            }
+          }
+        },
+        {
+          "id": "00024",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5977,
+              "cos_src": -0.0056
+            },
+            "IR152": {
+              "cos_tgt": 0.3936,
+              "cos_src": 0.0417
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7537,
+              "cos_src": -0.021
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6129,
+              "cos_src": 0.084
+            }
+          }
+        },
+        {
+          "id": "00025",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5085,
+              "cos_src": -0.0236
+            },
+            "IR152": {
+              "cos_tgt": 0.2657,
+              "cos_src": 0.1843
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5046,
+              "cos_src": -0.0885
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5552,
+              "cos_src": 0.2127
+            }
+          }
+        },
+        {
+          "id": "00026",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6296,
+              "cos_src": 0.0258
+            },
+            "IR152": {
+              "cos_tgt": 0.2321,
+              "cos_src": 0.0421
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6458,
+              "cos_src": -0.2285
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6213,
+              "cos_src": 0.2863
+            }
+          }
+        },
+        {
+          "id": "00027",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6873,
+              "cos_src": 0.2441
+            },
+            "IR152": {
+              "cos_tgt": 0.3539,
+              "cos_src": 0.3925
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6683,
+              "cos_src": -0.0491
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7165,
+              "cos_src": 0.3726
+            }
+          }
+        },
+        {
+          "id": "00028",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5868,
+              "cos_src": -0.1194
+            },
+            "IR152": {
+              "cos_tgt": 0.4905,
+              "cos_src": 0.0908
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7568,
+              "cos_src": -0.0345
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6019,
+              "cos_src": 0.0702
+            }
+          }
+        },
+        {
+          "id": "00029",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5596,
+              "cos_src": 0.3471
+            },
+            "IR152": {
+              "cos_tgt": 0.3212,
+              "cos_src": 0.2412
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6358,
+              "cos_src": -0.0312
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6048,
+              "cos_src": 0.5507
+            }
+          }
+        },
+        {
+          "id": "00030",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6689,
+              "cos_src": 0.0167
+            },
+            "IR152": {
+              "cos_tgt": 0.426,
+              "cos_src": 0.339
+            },
+            "FaceNet": {
+              "cos_tgt": 0.666,
+              "cos_src": -0.1679
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6601,
+              "cos_src": 0.2789
+            }
+          }
+        },
+        {
+          "id": "00031",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4872,
+              "cos_src": -0.1742
+            },
+            "IR152": {
+              "cos_tgt": 0.2916,
+              "cos_src": 0.0407
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5999,
+              "cos_src": -0.1849
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6191,
+              "cos_src": 0.0596
+            }
+          }
+        },
+        {
+          "id": "00032",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5711,
+              "cos_src": 0.1329
+            },
+            "IR152": {
+              "cos_tgt": 0.2437,
+              "cos_src": 0.1806
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5549,
+              "cos_src": -0.1251
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6659,
+              "cos_src": 0.3845
+            }
+          }
+        },
+        {
+          "id": "00033",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5612,
+              "cos_src": 0.0457
+            },
+            "IR152": {
+              "cos_tgt": 0.3044,
+              "cos_src": 0.1672
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7352,
+              "cos_src": -0.1466
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7142,
+              "cos_src": 0.3191
+            }
+          }
+        },
+        {
+          "id": "00034",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5673,
+              "cos_src": 0.0686
+            },
+            "IR152": {
+              "cos_tgt": 0.2184,
+              "cos_src": 0.1394
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7129,
+              "cos_src": -0.1446
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6293,
+              "cos_src": 0.2987
+            }
+          }
+        },
+        {
+          "id": "00035",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5883,
+              "cos_src": 0.2684
+            },
+            "IR152": {
+              "cos_tgt": 0.236,
+              "cos_src": 0.2114
+            },
+            "FaceNet": {
+              "cos_tgt": 0.686,
+              "cos_src": 0.1133
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6498,
+              "cos_src": 0.422
+            }
+          }
+        },
+        {
+          "id": "00036",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6021,
+              "cos_src": 0.4094
+            },
+            "IR152": {
+              "cos_tgt": 0.2678,
+              "cos_src": 0.4118
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6499,
+              "cos_src": 0.1031
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7434,
+              "cos_src": 0.645
+            }
+          }
+        },
+        {
+          "id": "00037",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5995,
+              "cos_src": 0.1557
+            },
+            "IR152": {
+              "cos_tgt": 0.4593,
+              "cos_src": 0.3126
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5948,
+              "cos_src": -0.0987
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7209,
+              "cos_src": 0.3827
+            }
+          }
+        },
+        {
+          "id": "00038",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6523,
+              "cos_src": 0.0044
+            },
+            "IR152": {
+              "cos_tgt": 0.3735,
+              "cos_src": 0.2183
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7503,
+              "cos_src": -0.0758
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6415,
+              "cos_src": 0.272
+            }
+          }
+        },
+        {
+          "id": "00039",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5446,
+              "cos_src": 0.0683
+            },
+            "IR152": {
+              "cos_tgt": 0.2516,
+              "cos_src": 0.1897
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5597,
+              "cos_src": -0.2636
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6423,
+              "cos_src": 0.3671
+            }
+          }
+        },
+        {
+          "id": "00040",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5551,
+              "cos_src": 0.0569
+            },
+            "IR152": {
+              "cos_tgt": 0.3952,
+              "cos_src": 0.1489
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7587,
+              "cos_src": -0.0322
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5464,
+              "cos_src": 0.3086
+            }
+          }
+        },
+        {
+          "id": "00041",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.559,
+              "cos_src": 0.0288
+            },
+            "IR152": {
+              "cos_tgt": 0.4012,
+              "cos_src": 0.0398
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6735,
+              "cos_src": 0.0963
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5374,
+              "cos_src": 0.0748
+            }
+          }
+        },
+        {
+          "id": "00042",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6016,
+              "cos_src": 0.0007
+            },
+            "IR152": {
+              "cos_tgt": 0.3751,
+              "cos_src": 0.0379
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5945,
+              "cos_src": -0.1647
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6653,
+              "cos_src": 0.1099
+            }
+          }
+        },
+        {
+          "id": "00043",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6317,
+              "cos_src": 0.0201
+            },
+            "IR152": {
+              "cos_tgt": 0.5038,
+              "cos_src": -0.008
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7424,
+              "cos_src": 0.0037
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6832,
+              "cos_src": 0.237
+            }
+          }
+        },
+        {
+          "id": "00044",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6256,
+              "cos_src": 0.2277
+            },
+            "IR152": {
+              "cos_tgt": 0.3037,
+              "cos_src": 0.1845
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6454,
+              "cos_src": -0.0447
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6667,
+              "cos_src": 0.384
+            }
+          }
+        },
+        {
+          "id": "00045",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6014,
+              "cos_src": -0.0196
+            },
+            "IR152": {
+              "cos_tgt": 0.4892,
+              "cos_src": 0.0969
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7262,
+              "cos_src": -0.2306
+            },
+            "MobileFace": {
+              "cos_tgt": 0.689,
+              "cos_src": 0.2047
+            }
+          }
+        },
+        {
+          "id": "00046",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4663,
+              "cos_src": 0.0129
+            },
+            "IR152": {
+              "cos_tgt": 0.3452,
+              "cos_src": 0.0095
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6325,
+              "cos_src": -0.2316
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4998,
+              "cos_src": 0.3173
+            }
+          }
+        },
+        {
+          "id": "00047",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6012,
+              "cos_src": 0.1096
+            },
+            "IR152": {
+              "cos_tgt": 0.2411,
+              "cos_src": 0.1522
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7228,
+              "cos_src": 0.0886
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6093,
+              "cos_src": 0.2032
+            }
+          }
+        },
+        {
+          "id": "00048",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5986,
+              "cos_src": -0.0102
+            },
+            "IR152": {
+              "cos_tgt": 0.3512,
+              "cos_src": -0.0003
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6711,
+              "cos_src": -0.2815
+            },
+            "MobileFace": {
+              "cos_tgt": 0.646,
+              "cos_src": 0.1709
+            }
+          }
+        },
+        {
+          "id": "00049",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5214,
+              "cos_src": 0.0598
+            },
+            "IR152": {
+              "cos_tgt": 0.1596,
+              "cos_src": 0.1911
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6581,
+              "cos_src": -0.0565
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5208,
+              "cos_src": 0.3034
+            }
+          }
+        },
+        {
+          "id": "00050",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.572,
+              "cos_src": 0.1173
+            },
+            "IR152": {
+              "cos_tgt": 0.2554,
+              "cos_src": 0.1967
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6925,
+              "cos_src": 0.2028
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6312,
+              "cos_src": 0.3734
+            }
+          }
+        },
+        {
+          "id": "00051",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6213,
+              "cos_src": -0.0502
+            },
+            "IR152": {
+              "cos_tgt": 0.317,
+              "cos_src": 0.133
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6063,
+              "cos_src": -0.0929
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6242,
+              "cos_src": 0.263
+            }
+          }
+        },
+        {
+          "id": "00052",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6566,
+              "cos_src": 0.1968
+            },
+            "IR152": {
+              "cos_tgt": 0.4294,
+              "cos_src": 0.2575
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6794,
+              "cos_src": -0.0464
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6946,
+              "cos_src": 0.503
+            }
+          }
+        },
+        {
+          "id": "00053",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4993,
+              "cos_src": 0.289
+            },
+            "IR152": {
+              "cos_tgt": 0.1854,
+              "cos_src": 0.2498
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4782,
+              "cos_src": -0.0871
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6711,
+              "cos_src": 0.5081
+            }
+          }
+        },
+        {
+          "id": "00054",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5963,
+              "cos_src": 0.3625
+            },
+            "IR152": {
+              "cos_tgt": 0.1961,
+              "cos_src": 0.3234
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7152,
+              "cos_src": -0.047
+            },
+            "MobileFace": {
+              "cos_tgt": 0.67,
+              "cos_src": 0.5407
+            }
+          }
+        },
+        {
+          "id": "00055",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5064,
+              "cos_src": 0.305
+            },
+            "IR152": {
+              "cos_tgt": 0.2554,
+              "cos_src": 0.1656
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6834,
+              "cos_src": 0.0772
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4762,
+              "cos_src": 0.4793
+            }
+          }
+        },
+        {
+          "id": "00056",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.598,
+              "cos_src": 0.2965
+            },
+            "IR152": {
+              "cos_tgt": 0.159,
+              "cos_src": 0.1891
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6255,
+              "cos_src": -0.0265
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6411,
+              "cos_src": 0.4024
+            }
+          }
+        },
+        {
+          "id": "00057",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6192,
+              "cos_src": 0.2232
+            },
+            "IR152": {
+              "cos_tgt": 0.2648,
+              "cos_src": 0.3252
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7338,
+              "cos_src": 0.0832
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6912,
+              "cos_src": 0.5213
+            }
+          }
+        },
+        {
+          "id": "00058",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.581,
+              "cos_src": 0.1264
+            },
+            "IR152": {
+              "cos_tgt": 0.1387,
+              "cos_src": 0.1992
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5052,
+              "cos_src": 0.1513
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6812,
+              "cos_src": 0.2486
+            }
+          }
+        },
+        {
+          "id": "00059",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5343,
+              "cos_src": 0.12
+            },
+            "IR152": {
+              "cos_tgt": 0.4583,
+              "cos_src": 0.2056
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7316,
+              "cos_src": -0.1561
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6176,
+              "cos_src": 0.249
+            }
+          }
+        },
+        {
+          "id": "00060",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6221,
+              "cos_src": 0.2328
+            },
+            "IR152": {
+              "cos_tgt": 0.1579,
+              "cos_src": 0.2456
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5829,
+              "cos_src": -0.1051
+            },
+            "MobileFace": {
+              "cos_tgt": 0.674,
+              "cos_src": 0.3438
+            }
+          }
+        },
+        {
+          "id": "00061",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5869,
+              "cos_src": 0.1799
+            },
+            "IR152": {
+              "cos_tgt": 0.2842,
+              "cos_src": 0.1018
+            },
+            "FaceNet": {
+              "cos_tgt": 0.656,
+              "cos_src": -0.1207
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6025,
+              "cos_src": 0.4439
+            }
+          }
+        },
+        {
+          "id": "00062",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6379,
+              "cos_src": 0.0623
+            },
+            "IR152": {
+              "cos_tgt": 0.2472,
+              "cos_src": 0.2745
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5542,
+              "cos_src": -0.0314
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6103,
+              "cos_src": 0.2374
+            }
+          }
+        },
+        {
+          "id": "00063",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6062,
+              "cos_src": -0.0478
+            },
+            "IR152": {
+              "cos_tgt": 0.2474,
+              "cos_src": 0.0717
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6836,
+              "cos_src": -0.17
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6168,
+              "cos_src": 0.015
+            }
+          }
+        },
+        {
+          "id": "00064",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6304,
+              "cos_src": -0.0019
+            },
+            "IR152": {
+              "cos_tgt": 0.3323,
+              "cos_src": 0.2497
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6736,
+              "cos_src": -0.0709
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6206,
+              "cos_src": 0.2724
+            }
+          }
+        },
+        {
+          "id": "00065",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5537,
+              "cos_src": -0.0119
+            },
+            "IR152": {
+              "cos_tgt": 0.3529,
+              "cos_src": 0.0581
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6906,
+              "cos_src": -0.1739
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5644,
+              "cos_src": 0.0998
+            }
+          }
+        },
+        {
+          "id": "00066",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5067,
+              "cos_src": -0.0171
+            },
+            "IR152": {
+              "cos_tgt": 0.1964,
+              "cos_src": 0.0994
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6508,
+              "cos_src": 0.0328
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4593,
+              "cos_src": 0.0579
+            }
+          }
+        },
+        {
+          "id": "00067",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.635,
+              "cos_src": 0.2613
+            },
+            "IR152": {
+              "cos_tgt": 0.086,
+              "cos_src": 0.2296
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6368,
+              "cos_src": 0.0543
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6621,
+              "cos_src": 0.4995
+            }
+          }
+        },
+        {
+          "id": "00068",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6191,
+              "cos_src": 0.145
+            },
+            "IR152": {
+              "cos_tgt": 0.269,
+              "cos_src": 0.1688
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6855,
+              "cos_src": 0.1933
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5862,
+              "cos_src": 0.2232
+            }
+          }
+        },
+        {
+          "id": "00069",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.617,
+              "cos_src": -0.0209
+            },
+            "IR152": {
+              "cos_tgt": 0.2978,
+              "cos_src": -0.0195
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5606,
+              "cos_src": -0.2709
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6267,
+              "cos_src": 0.1376
+            }
+          }
+        },
+        {
+          "id": "00070",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6126,
+              "cos_src": 0.2651
+            },
+            "IR152": {
+              "cos_tgt": 0.3853,
+              "cos_src": 0.2143
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6191,
+              "cos_src": -0.0592
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6398,
+              "cos_src": 0.2451
+            }
+          }
+        },
+        {
+          "id": "00071",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.533,
+              "cos_src": 0.1915
+            },
+            "IR152": {
+              "cos_tgt": 0.3581,
+              "cos_src": 0.1724
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6696,
+              "cos_src": 0.1154
+            },
+            "MobileFace": {
+              "cos_tgt": 0.554,
+              "cos_src": 0.3472
+            }
+          }
+        },
+        {
+          "id": "00072",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5197,
+              "cos_src": 0.0317
+            },
+            "IR152": {
+              "cos_tgt": 0.5034,
+              "cos_src": 0.1993
+            },
+            "FaceNet": {
+              "cos_tgt": 0.58,
+              "cos_src": -0.2105
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6415,
+              "cos_src": 0.3764
+            }
+          }
+        },
+        {
+          "id": "00073",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4935,
+              "cos_src": 0.23
+            },
+            "IR152": {
+              "cos_tgt": 0.0994,
+              "cos_src": 0.4598
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4277,
+              "cos_src": 0.372
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5123,
+              "cos_src": 0.3732
+            }
+          }
+        },
+        {
+          "id": "00074",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5531,
+              "cos_src": 0.002
+            },
+            "IR152": {
+              "cos_tgt": 0.4003,
+              "cos_src": 0.0796
+            },
+            "FaceNet": {
+              "cos_tgt": 0.722,
+              "cos_src": -0.1843
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5925,
+              "cos_src": 0.336
+            }
+          }
+        },
+        {
+          "id": "00075",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.671,
+              "cos_src": -0.1057
+            },
+            "IR152": {
+              "cos_tgt": 0.2006,
+              "cos_src": 0.1056
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6497,
+              "cos_src": -0.3367
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7057,
+              "cos_src": 0.1812
+            }
+          }
+        }
+      ],
+      "quality_vs_src": {
+        "mean_psnr_db": 25.398734073293735,
+        "mean_ssim": 0.7462817422530693
+      }
+    },
+    "Cand_1Step_UNet_t100": {
+      "overall": {
+        "mean_all4_isr_far_0.01_pct": 97.37,
+        "mean_all4_dsr_far_0.01_pct": 58.88,
+        "mean_all4_both_far_0.01_pct": 58.55,
+        "mean_all4_isr_far_0.1_pct": 99.67,
+        "mean_all4_dsr_far_0.1_pct": 44.08,
+        "mean_all4_both_far_0.1_pct": 44.08,
+        "blackbox_target_model": "IR152",
+        "blackbox_isr_far_0.01_pct": 90.79,
+        "blackbox_dsr_far_0.01_pct": 35.53,
+        "blackbox_both_far_0.01_pct": 34.21,
+        "blackbox_isr_far_0.1_pct": 98.68,
+        "blackbox_dsr_far_0.1_pct": 15.79,
+        "blackbox_both_far_0.1_pct": 15.79,
+        "mean_surrogate3_isr_far_0.01_pct": 99.56,
+        "mean_surrogate3_dsr_far_0.01_pct": 66.66
+      },
+      "models": {
+        "IRSE50": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.241045,
+          "mean_cos_tgt": 0.5708,
+          "std_cos_tgt": 0.0577,
+          "mean_cos_src": 0.1589,
+          "std_cos_src": 0.125,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 52.63,
+            "far_0.01": 68.42,
+            "far_0.001": 86.84
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 52.63,
+            "far_0.01": 68.42,
+            "far_0.001": 86.84
+          },
+          "both_isr_dsr_far_0.01_pct": 68.42,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "IR152": {
+          "role": "blackbox_target",
+          "threshold_far_0.01": 0.166788,
+          "mean_cos_tgt": 0.3109,
+          "std_cos_tgt": 0.0993,
+          "mean_cos_src": 0.1996,
+          "std_cos_src": 0.1029,
+          "isr_pct": {
+            "far_0.1": 98.68,
+            "far_0.01": 90.79,
+            "far_0.001": 82.89
+          },
+          "dsr_pct": {
+            "far_0.1": 15.79,
+            "far_0.01": 35.53,
+            "far_0.001": 65.79
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 15.79,
+            "far_0.01": 34.21,
+            "far_0.001": 57.89
+          },
+          "both_isr_dsr_far_0.01_pct": 34.21,
+          "impersonation_beats_src_pct": 78.95
+        },
+        "FaceNet": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.409131,
+          "mean_cos_tgt": 0.6214,
+          "std_cos_tgt": 0.0803,
+          "mean_cos_src": -0.0157,
+          "std_cos_src": 0.1492,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 98.68,
+            "far_0.001": 65.79
+          },
+          "dsr_pct": {
+            "far_0.1": 96.05,
+            "far_0.01": 98.68,
+            "far_0.001": 100.0
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 96.05,
+            "far_0.01": 98.68,
+            "far_0.001": 65.79
+          },
+          "both_isr_dsr_far_0.01_pct": 98.68,
+          "impersonation_beats_src_pct": 98.68
+        },
+        "MobileFace": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.301611,
+          "mean_cos_tgt": 0.6259,
+          "std_cos_tgt": 0.0649,
+          "mean_cos_src": 0.3491,
+          "std_cos_src": 0.1291,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 11.84,
+            "far_0.01": 32.89,
+            "far_0.001": 60.53
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 11.84,
+            "far_0.01": 32.89,
+            "far_0.001": 60.53
+          },
+          "both_isr_dsr_far_0.01_pct": 32.89,
+          "impersonation_beats_src_pct": 98.68
+        }
+      },
+      "per_image": [
+        {
+          "id": "00000",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5426,
+              "cos_src": 0.083
+            },
+            "IR152": {
+              "cos_tgt": 0.3433,
+              "cos_src": 0.2374
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7678,
+              "cos_src": -0.0584
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6698,
+              "cos_src": 0.4097
+            }
+          }
+        },
+        {
+          "id": "00001",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5201,
+              "cos_src": 0.3094
+            },
+            "IR152": {
+              "cos_tgt": 0.2878,
+              "cos_src": 0.1371
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5564,
+              "cos_src": 0.0206
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6383,
+              "cos_src": 0.3781
+            }
+          }
+        },
+        {
+          "id": "00002",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6761,
+              "cos_src": 0.3124
+            },
+            "IR152": {
+              "cos_tgt": 0.3336,
+              "cos_src": 0.2815
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6668,
+              "cos_src": 0.0763
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7313,
+              "cos_src": 0.5093
+            }
+          }
+        },
+        {
+          "id": "00003",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5959,
+              "cos_src": 0.1643
+            },
+            "IR152": {
+              "cos_tgt": 0.3847,
+              "cos_src": 0.0975
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6525,
+              "cos_src": -0.1798
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6321,
+              "cos_src": 0.3334
+            }
+          }
+        },
+        {
+          "id": "00004",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5712,
+              "cos_src": 0.0871
+            },
+            "IR152": {
+              "cos_tgt": 0.411,
+              "cos_src": 0.2185
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5505,
+              "cos_src": 0.0811
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6703,
+              "cos_src": 0.267
+            }
+          }
+        },
+        {
+          "id": "00005",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5657,
+              "cos_src": 0.0047
+            },
+            "IR152": {
+              "cos_tgt": 0.205,
+              "cos_src": 0.271
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5802,
+              "cos_src": -0.021
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6586,
+              "cos_src": 0.3122
+            }
+          }
+        },
+        {
+          "id": "00006",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4211,
+              "cos_src": 0.0282
+            },
+            "IR152": {
+              "cos_tgt": 0.0951,
+              "cos_src": 0.1093
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5087,
+              "cos_src": -0.236
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6144,
+              "cos_src": 0.1939
+            }
+          }
+        },
+        {
+          "id": "00007",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6636,
+              "cos_src": 0.3146
+            },
+            "IR152": {
+              "cos_tgt": 0.3065,
+              "cos_src": 0.2075
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5577,
+              "cos_src": -0.0354
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7099,
+              "cos_src": 0.3955
+            }
+          }
+        },
+        {
+          "id": "00008",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5898,
+              "cos_src": 0.238
+            },
+            "IR152": {
+              "cos_tgt": 0.3874,
+              "cos_src": 0.2837
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7893,
+              "cos_src": 0.1948
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7234,
+              "cos_src": 0.4963
+            }
+          }
+        },
+        {
+          "id": "00009",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6337,
+              "cos_src": 0.2677
+            },
+            "IR152": {
+              "cos_tgt": 0.289,
+              "cos_src": 0.2874
+            },
+            "FaceNet": {
+              "cos_tgt": 0.689,
+              "cos_src": 0.0202
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7418,
+              "cos_src": 0.4245
+            }
+          }
+        },
+        {
+          "id": "00010",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6184,
+              "cos_src": 0.1651
+            },
+            "IR152": {
+              "cos_tgt": 0.4113,
+              "cos_src": 0.0788
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6365,
+              "cos_src": -0.0504
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6245,
+              "cos_src": 0.2997
+            }
+          }
+        },
+        {
+          "id": "00011",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.665,
+              "cos_src": 0.299
+            },
+            "IR152": {
+              "cos_tgt": 0.405,
+              "cos_src": 0.22
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5269,
+              "cos_src": 0.3004
+            },
+            "MobileFace": {
+              "cos_tgt": 0.787,
+              "cos_src": 0.4849
+            }
+          }
+        },
+        {
+          "id": "00012",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4893,
+              "cos_src": -0.0376
+            },
+            "IR152": {
+              "cos_tgt": 0.3725,
+              "cos_src": 0.22
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6555,
+              "cos_src": -0.3748
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6297,
+              "cos_src": 0.0814
+            }
+          }
+        },
+        {
+          "id": "00013",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5906,
+              "cos_src": 0.1005
+            },
+            "IR152": {
+              "cos_tgt": 0.3459,
+              "cos_src": 0.2692
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6083,
+              "cos_src": 0.0207
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6327,
+              "cos_src": 0.2853
+            }
+          }
+        },
+        {
+          "id": "00014",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5189,
+              "cos_src": 0.0649
+            },
+            "IR152": {
+              "cos_tgt": 0.1136,
+              "cos_src": 0.2599
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5973,
+              "cos_src": -0.2115
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6093,
+              "cos_src": 0.3511
+            }
+          }
+        },
+        {
+          "id": "00015",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5139,
+              "cos_src": 0.0198
+            },
+            "IR152": {
+              "cos_tgt": 0.2716,
+              "cos_src": 0.2213
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5907,
+              "cos_src": -0.0289
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6198,
+              "cos_src": 0.2178
+            }
+          }
+        },
+        {
+          "id": "00016",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6728,
+              "cos_src": 0.3352
+            },
+            "IR152": {
+              "cos_tgt": 0.3788,
+              "cos_src": 0.1954
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6063,
+              "cos_src": -0.1191
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7158,
+              "cos_src": 0.5022
+            }
+          }
+        },
+        {
+          "id": "00017",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6042,
+              "cos_src": 0.2535
+            },
+            "IR152": {
+              "cos_tgt": 0.4204,
+              "cos_src": 0.0483
+            },
+            "FaceNet": {
+              "cos_tgt": 0.61,
+              "cos_src": 0.1275
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6371,
+              "cos_src": 0.4817
+            }
+          }
+        },
+        {
+          "id": "00018",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4963,
+              "cos_src": 0.013
+            },
+            "IR152": {
+              "cos_tgt": 0.3701,
+              "cos_src": 0.1204
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5755,
+              "cos_src": -0.2285
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5816,
+              "cos_src": 0.222
+            }
+          }
+        },
+        {
+          "id": "00019",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5723,
+              "cos_src": 0.1474
+            },
+            "IR152": {
+              "cos_tgt": 0.252,
+              "cos_src": 0.4308
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5718,
+              "cos_src": -0.0471
+            },
+            "MobileFace": {
+              "cos_tgt": 0.655,
+              "cos_src": 0.3175
+            }
+          }
+        },
+        {
+          "id": "00020",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5713,
+              "cos_src": 0.1394
+            },
+            "IR152": {
+              "cos_tgt": 0.4342,
+              "cos_src": 0.297
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5313,
+              "cos_src": -0.3254
+            },
+            "MobileFace": {
+              "cos_tgt": 0.563,
+              "cos_src": 0.2022
+            }
+          }
+        },
+        {
+          "id": "00021",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5085,
+              "cos_src": 0.1721
+            },
+            "IR152": {
+              "cos_tgt": 0.4033,
+              "cos_src": 0.1507
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4741,
+              "cos_src": -0.126
+            },
+            "MobileFace": {
+              "cos_tgt": 0.64,
+              "cos_src": 0.3505
+            }
+          }
+        },
+        {
+          "id": "00022",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5463,
+              "cos_src": 0.1114
+            },
+            "IR152": {
+              "cos_tgt": 0.3937,
+              "cos_src": 0.1079
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5495,
+              "cos_src": -0.123
+            },
+            "MobileFace": {
+              "cos_tgt": 0.553,
+              "cos_src": 0.3374
+            }
+          }
+        },
+        {
+          "id": "00023",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6624,
+              "cos_src": 0.1301
+            },
+            "IR152": {
+              "cos_tgt": 0.3544,
+              "cos_src": 0.0897
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7389,
+              "cos_src": -0.0688
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6644,
+              "cos_src": 0.3383
+            }
+          }
+        },
+        {
+          "id": "00024",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5924,
+              "cos_src": 0.078
+            },
+            "IR152": {
+              "cos_tgt": 0.3878,
+              "cos_src": 0.099
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7418,
+              "cos_src": 0.0752
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6174,
+              "cos_src": 0.1552
+            }
+          }
+        },
+        {
+          "id": "00025",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4881,
+              "cos_src": 0.0324
+            },
+            "IR152": {
+              "cos_tgt": 0.2575,
+              "cos_src": 0.1928
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4768,
+              "cos_src": -0.0468
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5361,
+              "cos_src": 0.2661
+            }
+          }
+        },
+        {
+          "id": "00026",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6076,
+              "cos_src": 0.0848
+            },
+            "IR152": {
+              "cos_tgt": 0.2304,
+              "cos_src": 0.0581
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6256,
+              "cos_src": -0.1606
+            },
+            "MobileFace": {
+              "cos_tgt": 0.613,
+              "cos_src": 0.3514
+            }
+          }
+        },
+        {
+          "id": "00027",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6804,
+              "cos_src": 0.2979
+            },
+            "IR152": {
+              "cos_tgt": 0.3406,
+              "cos_src": 0.4515
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6551,
+              "cos_src": 0.0184
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7147,
+              "cos_src": 0.4222
+            }
+          }
+        },
+        {
+          "id": "00028",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5803,
+              "cos_src": -0.0547
+            },
+            "IR152": {
+              "cos_tgt": 0.4915,
+              "cos_src": 0.1336
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7409,
+              "cos_src": 0.0576
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5928,
+              "cos_src": 0.1451
+            }
+          }
+        },
+        {
+          "id": "00029",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5595,
+              "cos_src": 0.3798
+            },
+            "IR152": {
+              "cos_tgt": 0.3221,
+              "cos_src": 0.2517
+            },
+            "FaceNet": {
+              "cos_tgt": 0.634,
+              "cos_src": 0.0004
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5951,
+              "cos_src": 0.5653
+            }
+          }
+        },
+        {
+          "id": "00030",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6378,
+              "cos_src": 0.0959
+            },
+            "IR152": {
+              "cos_tgt": 0.4381,
+              "cos_src": 0.3691
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6391,
+              "cos_src": -0.0878
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6557,
+              "cos_src": 0.3541
+            }
+          }
+        },
+        {
+          "id": "00031",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4868,
+              "cos_src": -0.1233
+            },
+            "IR152": {
+              "cos_tgt": 0.282,
+              "cos_src": 0.043
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5806,
+              "cos_src": -0.1414
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6176,
+              "cos_src": 0.1017
+            }
+          }
+        },
+        {
+          "id": "00032",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5586,
+              "cos_src": 0.1977
+            },
+            "IR152": {
+              "cos_tgt": 0.2499,
+              "cos_src": 0.1737
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5446,
+              "cos_src": -0.045
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6503,
+              "cos_src": 0.4471
+            }
+          }
+        },
+        {
+          "id": "00033",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5361,
+              "cos_src": 0.0883
+            },
+            "IR152": {
+              "cos_tgt": 0.2906,
+              "cos_src": 0.1954
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7095,
+              "cos_src": -0.0954
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7036,
+              "cos_src": 0.352
+            }
+          }
+        },
+        {
+          "id": "00034",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5514,
+              "cos_src": 0.1215
+            },
+            "IR152": {
+              "cos_tgt": 0.2346,
+              "cos_src": 0.1814
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7041,
+              "cos_src": -0.1079
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6095,
+              "cos_src": 0.3515
+            }
+          }
+        },
+        {
+          "id": "00035",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5882,
+              "cos_src": 0.3247
+            },
+            "IR152": {
+              "cos_tgt": 0.2565,
+              "cos_src": 0.2243
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6816,
+              "cos_src": 0.1925
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6482,
+              "cos_src": 0.4703
+            }
+          }
+        },
+        {
+          "id": "00036",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5874,
+              "cos_src": 0.4461
+            },
+            "IR152": {
+              "cos_tgt": 0.2693,
+              "cos_src": 0.425
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6412,
+              "cos_src": 0.1457
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7352,
+              "cos_src": 0.6768
+            }
+          }
+        },
+        {
+          "id": "00037",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5927,
+              "cos_src": 0.2239
+            },
+            "IR152": {
+              "cos_tgt": 0.441,
+              "cos_src": 0.3269
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5659,
+              "cos_src": -0.0284
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7171,
+              "cos_src": 0.4259
+            }
+          }
+        },
+        {
+          "id": "00038",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.63,
+              "cos_src": 0.0605
+            },
+            "IR152": {
+              "cos_tgt": 0.3365,
+              "cos_src": 0.2337
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7192,
+              "cos_src": -0.0304
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6227,
+              "cos_src": 0.3044
+            }
+          }
+        },
+        {
+          "id": "00039",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5153,
+              "cos_src": 0.1015
+            },
+            "IR152": {
+              "cos_tgt": 0.2478,
+              "cos_src": 0.2047
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5183,
+              "cos_src": -0.2035
+            },
+            "MobileFace": {
+              "cos_tgt": 0.621,
+              "cos_src": 0.412
+            }
+          }
+        },
+        {
+          "id": "00040",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5399,
+              "cos_src": 0.1192
+            },
+            "IR152": {
+              "cos_tgt": 0.4064,
+              "cos_src": 0.1747
+            },
+            "FaceNet": {
+              "cos_tgt": 0.763,
+              "cos_src": 0.0208
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5357,
+              "cos_src": 0.3685
+            }
+          }
+        },
+        {
+          "id": "00041",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.533,
+              "cos_src": 0.101
+            },
+            "IR152": {
+              "cos_tgt": 0.3559,
+              "cos_src": 0.0877
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6419,
+              "cos_src": 0.1616
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5075,
+              "cos_src": 0.1426
+            }
+          }
+        },
+        {
+          "id": "00042",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5753,
+              "cos_src": 0.0516
+            },
+            "IR152": {
+              "cos_tgt": 0.3819,
+              "cos_src": 0.0331
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5665,
+              "cos_src": -0.1069
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6435,
+              "cos_src": 0.1591
+            }
+          }
+        },
+        {
+          "id": "00043",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6347,
+              "cos_src": 0.1034
+            },
+            "IR152": {
+              "cos_tgt": 0.5019,
+              "cos_src": 0.0147
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7277,
+              "cos_src": 0.0548
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6648,
+              "cos_src": 0.3001
+            }
+          }
+        },
+        {
+          "id": "00044",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6155,
+              "cos_src": 0.2858
+            },
+            "IR152": {
+              "cos_tgt": 0.2906,
+              "cos_src": 0.2196
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6263,
+              "cos_src": 0.0393
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6516,
+              "cos_src": 0.4444
+            }
+          }
+        },
+        {
+          "id": "00045",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6031,
+              "cos_src": 0.0233
+            },
+            "IR152": {
+              "cos_tgt": 0.5146,
+              "cos_src": 0.126
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7222,
+              "cos_src": -0.1784
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6807,
+              "cos_src": 0.2415
+            }
+          }
+        },
+        {
+          "id": "00046",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.462,
+              "cos_src": 0.068
+            },
+            "IR152": {
+              "cos_tgt": 0.3176,
+              "cos_src": 0.0522
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6155,
+              "cos_src": -0.1779
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4967,
+              "cos_src": 0.3544
+            }
+          }
+        },
+        {
+          "id": "00047",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5852,
+              "cos_src": 0.158
+            },
+            "IR152": {
+              "cos_tgt": 0.231,
+              "cos_src": 0.1732
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7082,
+              "cos_src": 0.1326
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6012,
+              "cos_src": 0.2563
+            }
+          }
+        },
+        {
+          "id": "00048",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.573,
+              "cos_src": 0.0503
+            },
+            "IR152": {
+              "cos_tgt": 0.3348,
+              "cos_src": 0.0147
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6401,
+              "cos_src": -0.2172
+            },
+            "MobileFace": {
+              "cos_tgt": 0.624,
+              "cos_src": 0.2216
+            }
+          }
+        },
+        {
+          "id": "00049",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5069,
+              "cos_src": 0.0994
+            },
+            "IR152": {
+              "cos_tgt": 0.1806,
+              "cos_src": 0.2163
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6383,
+              "cos_src": -0.0065
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5115,
+              "cos_src": 0.3603
+            }
+          }
+        },
+        {
+          "id": "00050",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5671,
+              "cos_src": 0.1662
+            },
+            "IR152": {
+              "cos_tgt": 0.2355,
+              "cos_src": 0.2222
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6797,
+              "cos_src": 0.2805
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6233,
+              "cos_src": 0.4304
+            }
+          }
+        },
+        {
+          "id": "00051",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6032,
+              "cos_src": 0.035
+            },
+            "IR152": {
+              "cos_tgt": 0.3121,
+              "cos_src": 0.1514
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5775,
+              "cos_src": -0.0287
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5866,
+              "cos_src": 0.3469
+            }
+          }
+        },
+        {
+          "id": "00052",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6509,
+              "cos_src": 0.2551
+            },
+            "IR152": {
+              "cos_tgt": 0.4376,
+              "cos_src": 0.2818
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6713,
+              "cos_src": -0.0219
+            },
+            "MobileFace": {
+              "cos_tgt": 0.684,
+              "cos_src": 0.5444
+            }
+          }
+        },
+        {
+          "id": "00053",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4792,
+              "cos_src": 0.3492
+            },
+            "IR152": {
+              "cos_tgt": 0.196,
+              "cos_src": 0.2371
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4431,
+              "cos_src": -0.0351
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6574,
+              "cos_src": 0.5343
+            }
+          }
+        },
+        {
+          "id": "00054",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5764,
+              "cos_src": 0.4119
+            },
+            "IR152": {
+              "cos_tgt": 0.2168,
+              "cos_src": 0.3641
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6826,
+              "cos_src": 0.0254
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6603,
+              "cos_src": 0.5686
+            }
+          }
+        },
+        {
+          "id": "00055",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5034,
+              "cos_src": 0.3349
+            },
+            "IR152": {
+              "cos_tgt": 0.266,
+              "cos_src": 0.1739
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6506,
+              "cos_src": 0.1334
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4688,
+              "cos_src": 0.5109
+            }
+          }
+        },
+        {
+          "id": "00056",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5673,
+              "cos_src": 0.3702
+            },
+            "IR152": {
+              "cos_tgt": 0.1536,
+              "cos_src": 0.2203
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5838,
+              "cos_src": 0.0766
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6326,
+              "cos_src": 0.4584
+            }
+          }
+        },
+        {
+          "id": "00057",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5989,
+              "cos_src": 0.2646
+            },
+            "IR152": {
+              "cos_tgt": 0.2986,
+              "cos_src": 0.3668
+            },
+            "FaceNet": {
+              "cos_tgt": 0.715,
+              "cos_src": 0.1584
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6748,
+              "cos_src": 0.5773
+            }
+          }
+        },
+        {
+          "id": "00058",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5493,
+              "cos_src": 0.1834
+            },
+            "IR152": {
+              "cos_tgt": 0.1396,
+              "cos_src": 0.1812
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4404,
+              "cos_src": 0.2501
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6563,
+              "cos_src": 0.3157
+            }
+          }
+        },
+        {
+          "id": "00059",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5258,
+              "cos_src": 0.1906
+            },
+            "IR152": {
+              "cos_tgt": 0.4469,
+              "cos_src": 0.2274
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7249,
+              "cos_src": -0.0983
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5986,
+              "cos_src": 0.3237
+            }
+          }
+        },
+        {
+          "id": "00060",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6185,
+              "cos_src": 0.3049
+            },
+            "IR152": {
+              "cos_tgt": 0.1629,
+              "cos_src": 0.279
+            },
+            "FaceNet": {
+              "cos_tgt": 0.597,
+              "cos_src": -0.0336
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6618,
+              "cos_src": 0.4028
+            }
+          }
+        },
+        {
+          "id": "00061",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5619,
+              "cos_src": 0.2525
+            },
+            "IR152": {
+              "cos_tgt": 0.3083,
+              "cos_src": 0.1536
+            },
+            "FaceNet": {
+              "cos_tgt": 0.628,
+              "cos_src": -0.0283
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5799,
+              "cos_src": 0.5077
+            }
+          }
+        },
+        {
+          "id": "00062",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6384,
+              "cos_src": 0.1124
+            },
+            "IR152": {
+              "cos_tgt": 0.2643,
+              "cos_src": 0.3066
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5526,
+              "cos_src": 0.0095
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6027,
+              "cos_src": 0.2699
+            }
+          }
+        },
+        {
+          "id": "00063",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.586,
+              "cos_src": 0.0205
+            },
+            "IR152": {
+              "cos_tgt": 0.2724,
+              "cos_src": 0.113
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6726,
+              "cos_src": -0.0917
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5987,
+              "cos_src": 0.0797
+            }
+          }
+        },
+        {
+          "id": "00064",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6102,
+              "cos_src": 0.0528
+            },
+            "IR152": {
+              "cos_tgt": 0.3243,
+              "cos_src": 0.235
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6456,
+              "cos_src": -0.0318
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6156,
+              "cos_src": 0.3087
+            }
+          }
+        },
+        {
+          "id": "00065",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5185,
+              "cos_src": 0.0687
+            },
+            "IR152": {
+              "cos_tgt": 0.3171,
+              "cos_src": 0.1039
+            },
+            "FaceNet": {
+              "cos_tgt": 0.652,
+              "cos_src": -0.0737
+            },
+            "MobileFace": {
+              "cos_tgt": 0.556,
+              "cos_src": 0.1583
+            }
+          }
+        },
+        {
+          "id": "00066",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4792,
+              "cos_src": 0.0554
+            },
+            "IR152": {
+              "cos_tgt": 0.1806,
+              "cos_src": 0.1193
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6184,
+              "cos_src": 0.1272
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4291,
+              "cos_src": 0.1361
+            }
+          }
+        },
+        {
+          "id": "00067",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.615,
+              "cos_src": 0.3086
+            },
+            "IR152": {
+              "cos_tgt": 0.078,
+              "cos_src": 0.259
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6085,
+              "cos_src": 0.1126
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6477,
+              "cos_src": 0.5369
+            }
+          }
+        },
+        {
+          "id": "00068",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6111,
+              "cos_src": 0.1978
+            },
+            "IR152": {
+              "cos_tgt": 0.2755,
+              "cos_src": 0.2085
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6536,
+              "cos_src": 0.2491
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5791,
+              "cos_src": 0.2727
+            }
+          }
+        },
+        {
+          "id": "00069",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6044,
+              "cos_src": 0.0449
+            },
+            "IR152": {
+              "cos_tgt": 0.293,
+              "cos_src": 0.0075
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5194,
+              "cos_src": -0.1857
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6102,
+              "cos_src": 0.1933
+            }
+          }
+        },
+        {
+          "id": "00070",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6119,
+              "cos_src": 0.3282
+            },
+            "IR152": {
+              "cos_tgt": 0.3806,
+              "cos_src": 0.2526
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5982,
+              "cos_src": 0.0067
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6414,
+              "cos_src": 0.3245
+            }
+          }
+        },
+        {
+          "id": "00071",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5032,
+              "cos_src": 0.2597
+            },
+            "IR152": {
+              "cos_tgt": 0.3211,
+              "cos_src": 0.2241
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6345,
+              "cos_src": 0.1973
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5416,
+              "cos_src": 0.405
+            }
+          }
+        },
+        {
+          "id": "00072",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5015,
+              "cos_src": 0.0876
+            },
+            "IR152": {
+              "cos_tgt": 0.501,
+              "cos_src": 0.2299
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5408,
+              "cos_src": -0.1434
+            },
+            "MobileFace": {
+              "cos_tgt": 0.63,
+              "cos_src": 0.4429
+            }
+          }
+        },
+        {
+          "id": "00073",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4659,
+              "cos_src": 0.2921
+            },
+            "IR152": {
+              "cos_tgt": 0.102,
+              "cos_src": 0.4864
+            },
+            "FaceNet": {
+              "cos_tgt": 0.3945,
+              "cos_src": 0.463
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4866,
+              "cos_src": 0.4292
+            }
+          }
+        },
+        {
+          "id": "00074",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5358,
+              "cos_src": 0.0532
+            },
+            "IR152": {
+              "cos_tgt": 0.398,
+              "cos_src": 0.0918
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7121,
+              "cos_src": -0.1194
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5795,
+              "cos_src": 0.3841
+            }
+          }
+        },
+        {
+          "id": "00075",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.669,
+              "cos_src": -0.0641
+            },
+            "IR152": {
+              "cos_tgt": 0.1816,
+              "cos_src": 0.1535
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6092,
+              "cos_src": -0.2608
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6943,
+              "cos_src": 0.2249
+            }
+          }
+        }
+      ],
+      "quality_vs_src": {
+        "mean_psnr_db": 25.3125710967862,
+        "mean_ssim": 0.7421242595120183
+      }
+    },
+    "Cand_1Step_UNet_t125": {
+      "overall": {
+        "mean_all4_isr_far_0.01_pct": 96.38,
+        "mean_all4_dsr_far_0.01_pct": 53.95,
+        "mean_all4_both_far_0.01_pct": 52.63,
+        "mean_all4_isr_far_0.1_pct": 99.34,
+        "mean_all4_dsr_far_0.1_pct": 36.19,
+        "mean_all4_both_far_0.1_pct": 36.19,
+        "blackbox_target_model": "IR152",
+        "blackbox_isr_far_0.01_pct": 89.47,
+        "blackbox_dsr_far_0.01_pct": 31.58,
+        "blackbox_both_far_0.01_pct": 28.95,
+        "blackbox_isr_far_0.1_pct": 97.37,
+        "blackbox_dsr_far_0.1_pct": 11.84,
+        "blackbox_both_far_0.1_pct": 11.84,
+        "mean_surrogate3_isr_far_0.01_pct": 98.68,
+        "mean_surrogate3_dsr_far_0.01_pct": 61.4
+      },
+      "models": {
+        "IRSE50": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.241045,
+          "mean_cos_tgt": 0.5543,
+          "std_cos_tgt": 0.0602,
+          "mean_cos_src": 0.2097,
+          "std_cos_src": 0.1232,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 38.16,
+            "far_0.01": 61.84,
+            "far_0.001": 73.68
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 38.16,
+            "far_0.01": 61.84,
+            "far_0.001": 73.68
+          },
+          "both_isr_dsr_far_0.01_pct": 61.84,
+          "impersonation_beats_src_pct": 100.0
+        },
+        "IR152": {
+          "role": "blackbox_target",
+          "threshold_far_0.01": 0.166788,
+          "mean_cos_tgt": 0.3058,
+          "std_cos_tgt": 0.0977,
+          "mean_cos_src": 0.2217,
+          "std_cos_src": 0.1039,
+          "isr_pct": {
+            "far_0.1": 97.37,
+            "far_0.01": 89.47,
+            "far_0.001": 80.26
+          },
+          "dsr_pct": {
+            "far_0.1": 11.84,
+            "far_0.01": 31.58,
+            "far_0.001": 55.26
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 11.84,
+            "far_0.01": 28.95,
+            "far_0.001": 46.05
+          },
+          "both_isr_dsr_far_0.01_pct": 28.95,
+          "impersonation_beats_src_pct": 75.0
+        },
+        "FaceNet": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.409131,
+          "mean_cos_tgt": 0.5972,
+          "std_cos_tgt": 0.0868,
+          "mean_cos_src": 0.0433,
+          "std_cos_src": 0.1543,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 96.05,
+            "far_0.001": 56.58
+          },
+          "dsr_pct": {
+            "far_0.1": 90.79,
+            "far_0.01": 97.37,
+            "far_0.001": 100.0
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 90.79,
+            "far_0.01": 94.74,
+            "far_0.001": 56.58
+          },
+          "both_isr_dsr_far_0.01_pct": 94.74,
+          "impersonation_beats_src_pct": 98.68
+        },
+        "MobileFace": {
+          "role": "whitebox_surrogate",
+          "threshold_far_0.01": 0.301611,
+          "mean_cos_tgt": 0.6116,
+          "std_cos_tgt": 0.0659,
+          "mean_cos_src": 0.3936,
+          "std_cos_src": 0.1247,
+          "isr_pct": {
+            "far_0.1": 100.0,
+            "far_0.01": 100.0,
+            "far_0.001": 100.0
+          },
+          "dsr_pct": {
+            "far_0.1": 3.95,
+            "far_0.01": 25.0,
+            "far_0.001": 44.74
+          },
+          "both_isr_dsr_pct": {
+            "far_0.1": 3.95,
+            "far_0.01": 25.0,
+            "far_0.001": 44.74
+          },
+          "both_isr_dsr_far_0.01_pct": 25.0,
+          "impersonation_beats_src_pct": 97.37
+        }
+      },
+      "per_image": [
+        {
+          "id": "00000",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5279,
+              "cos_src": 0.1419
+            },
+            "IR152": {
+              "cos_tgt": 0.3509,
+              "cos_src": 0.2537
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7444,
+              "cos_src": -0.0013
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6562,
+              "cos_src": 0.4647
+            }
+          }
+        },
+        {
+          "id": "00001",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5078,
+              "cos_src": 0.3717
+            },
+            "IR152": {
+              "cos_tgt": 0.2854,
+              "cos_src": 0.1654
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5287,
+              "cos_src": 0.0919
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6293,
+              "cos_src": 0.436
+            }
+          }
+        },
+        {
+          "id": "00002",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6554,
+              "cos_src": 0.373
+            },
+            "IR152": {
+              "cos_tgt": 0.3313,
+              "cos_src": 0.3165
+            },
+            "FaceNet": {
+              "cos_tgt": 0.635,
+              "cos_src": 0.149
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7091,
+              "cos_src": 0.5564
+            }
+          }
+        },
+        {
+          "id": "00003",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.591,
+              "cos_src": 0.2064
+            },
+            "IR152": {
+              "cos_tgt": 0.3755,
+              "cos_src": 0.1106
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6562,
+              "cos_src": -0.1426
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6228,
+              "cos_src": 0.3777
+            }
+          }
+        },
+        {
+          "id": "00004",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5522,
+              "cos_src": 0.1429
+            },
+            "IR152": {
+              "cos_tgt": 0.4244,
+              "cos_src": 0.2223
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5386,
+              "cos_src": 0.1503
+            },
+            "MobileFace": {
+              "cos_tgt": 0.654,
+              "cos_src": 0.3216
+            }
+          }
+        },
+        {
+          "id": "00005",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5457,
+              "cos_src": 0.0589
+            },
+            "IR152": {
+              "cos_tgt": 0.2058,
+              "cos_src": 0.2842
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5495,
+              "cos_src": 0.0343
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6477,
+              "cos_src": 0.3709
+            }
+          }
+        },
+        {
+          "id": "00006",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.3936,
+              "cos_src": 0.0818
+            },
+            "IR152": {
+              "cos_tgt": 0.0857,
+              "cos_src": 0.1369
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4657,
+              "cos_src": -0.1718
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6033,
+              "cos_src": 0.2423
+            }
+          }
+        },
+        {
+          "id": "00007",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6445,
+              "cos_src": 0.3524
+            },
+            "IR152": {
+              "cos_tgt": 0.2862,
+              "cos_src": 0.2258
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5358,
+              "cos_src": 0.0417
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6926,
+              "cos_src": 0.4294
+            }
+          }
+        },
+        {
+          "id": "00008",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5868,
+              "cos_src": 0.2824
+            },
+            "IR152": {
+              "cos_tgt": 0.4025,
+              "cos_src": 0.3054
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7856,
+              "cos_src": 0.2585
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7131,
+              "cos_src": 0.5248
+            }
+          }
+        },
+        {
+          "id": "00009",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5996,
+              "cos_src": 0.3245
+            },
+            "IR152": {
+              "cos_tgt": 0.2787,
+              "cos_src": 0.326
+            },
+            "FaceNet": {
+              "cos_tgt": 0.681,
+              "cos_src": 0.0928
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7254,
+              "cos_src": 0.4694
+            }
+          }
+        },
+        {
+          "id": "00010",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5954,
+              "cos_src": 0.1905
+            },
+            "IR152": {
+              "cos_tgt": 0.3777,
+              "cos_src": 0.0762
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6166,
+              "cos_src": 0.0061
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6061,
+              "cos_src": 0.3305
+            }
+          }
+        },
+        {
+          "id": "00011",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6427,
+              "cos_src": 0.3778
+            },
+            "IR152": {
+              "cos_tgt": 0.3747,
+              "cos_src": 0.2318
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4731,
+              "cos_src": 0.4253
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7702,
+              "cos_src": 0.5499
+            }
+          }
+        },
+        {
+          "id": "00012",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4588,
+              "cos_src": 0.0166
+            },
+            "IR152": {
+              "cos_tgt": 0.3545,
+              "cos_src": 0.2151
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6081,
+              "cos_src": -0.333
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6058,
+              "cos_src": 0.133
+            }
+          }
+        },
+        {
+          "id": "00013",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5726,
+              "cos_src": 0.1656
+            },
+            "IR152": {
+              "cos_tgt": 0.3425,
+              "cos_src": 0.2805
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5843,
+              "cos_src": 0.0881
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6197,
+              "cos_src": 0.3273
+            }
+          }
+        },
+        {
+          "id": "00014",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4936,
+              "cos_src": 0.1165
+            },
+            "IR152": {
+              "cos_tgt": 0.1035,
+              "cos_src": 0.2755
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5702,
+              "cos_src": -0.1763
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5959,
+              "cos_src": 0.3783
+            }
+          }
+        },
+        {
+          "id": "00015",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4924,
+              "cos_src": 0.0663
+            },
+            "IR152": {
+              "cos_tgt": 0.2623,
+              "cos_src": 0.2462
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5641,
+              "cos_src": 0.02
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6045,
+              "cos_src": 0.2519
+            }
+          }
+        },
+        {
+          "id": "00016",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6616,
+              "cos_src": 0.3752
+            },
+            "IR152": {
+              "cos_tgt": 0.3685,
+              "cos_src": 0.2067
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5919,
+              "cos_src": -0.0584
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7114,
+              "cos_src": 0.5351
+            }
+          }
+        },
+        {
+          "id": "00017",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5846,
+              "cos_src": 0.3079
+            },
+            "IR152": {
+              "cos_tgt": 0.4069,
+              "cos_src": 0.0839
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5533,
+              "cos_src": 0.1846
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6153,
+              "cos_src": 0.5302
+            }
+          }
+        },
+        {
+          "id": "00018",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4833,
+              "cos_src": 0.0607
+            },
+            "IR152": {
+              "cos_tgt": 0.3714,
+              "cos_src": 0.1474
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5504,
+              "cos_src": -0.1731
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5674,
+              "cos_src": 0.2648
+            }
+          }
+        },
+        {
+          "id": "00019",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5616,
+              "cos_src": 0.2039
+            },
+            "IR152": {
+              "cos_tgt": 0.269,
+              "cos_src": 0.4642
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5601,
+              "cos_src": 0.0047
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6251,
+              "cos_src": 0.363
+            }
+          }
+        },
+        {
+          "id": "00020",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5482,
+              "cos_src": 0.1847
+            },
+            "IR152": {
+              "cos_tgt": 0.4279,
+              "cos_src": 0.3354
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4986,
+              "cos_src": -0.2591
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5464,
+              "cos_src": 0.245
+            }
+          }
+        },
+        {
+          "id": "00021",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4901,
+              "cos_src": 0.2239
+            },
+            "IR152": {
+              "cos_tgt": 0.3875,
+              "cos_src": 0.1626
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4392,
+              "cos_src": -0.0842
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6314,
+              "cos_src": 0.3913
+            }
+          }
+        },
+        {
+          "id": "00022",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5299,
+              "cos_src": 0.1495
+            },
+            "IR152": {
+              "cos_tgt": 0.3867,
+              "cos_src": 0.1352
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5302,
+              "cos_src": -0.0813
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5536,
+              "cos_src": 0.3746
+            }
+          }
+        },
+        {
+          "id": "00023",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6499,
+              "cos_src": 0.1942
+            },
+            "IR152": {
+              "cos_tgt": 0.3617,
+              "cos_src": 0.1219
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7214,
+              "cos_src": -0.0022
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6582,
+              "cos_src": 0.3931
+            }
+          }
+        },
+        {
+          "id": "00024",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.584,
+              "cos_src": 0.159
+            },
+            "IR152": {
+              "cos_tgt": 0.3902,
+              "cos_src": 0.1496
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7205,
+              "cos_src": 0.1687
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6148,
+              "cos_src": 0.22
+            }
+          }
+        },
+        {
+          "id": "00025",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4653,
+              "cos_src": 0.084
+            },
+            "IR152": {
+              "cos_tgt": 0.2523,
+              "cos_src": 0.1972
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4513,
+              "cos_src": -0.0073
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5167,
+              "cos_src": 0.3155
+            }
+          }
+        },
+        {
+          "id": "00026",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5838,
+              "cos_src": 0.144
+            },
+            "IR152": {
+              "cos_tgt": 0.2117,
+              "cos_src": 0.0671
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6021,
+              "cos_src": -0.1036
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6001,
+              "cos_src": 0.4073
+            }
+          }
+        },
+        {
+          "id": "00027",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6716,
+              "cos_src": 0.3445
+            },
+            "IR152": {
+              "cos_tgt": 0.3288,
+              "cos_src": 0.4941
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6442,
+              "cos_src": 0.0784
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7092,
+              "cos_src": 0.4645
+            }
+          }
+        },
+        {
+          "id": "00028",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5679,
+              "cos_src": 0.0019
+            },
+            "IR152": {
+              "cos_tgt": 0.4837,
+              "cos_src": 0.1685
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7211,
+              "cos_src": 0.1237
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5812,
+              "cos_src": 0.2105
+            }
+          }
+        },
+        {
+          "id": "00029",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5585,
+              "cos_src": 0.4076
+            },
+            "IR152": {
+              "cos_tgt": 0.305,
+              "cos_src": 0.2579
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6341,
+              "cos_src": 0.0301
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5879,
+              "cos_src": 0.58
+            }
+          }
+        },
+        {
+          "id": "00030",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6022,
+              "cos_src": 0.1661
+            },
+            "IR152": {
+              "cos_tgt": 0.4338,
+              "cos_src": 0.3954
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6025,
+              "cos_src": -0.007
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6452,
+              "cos_src": 0.42
+            }
+          }
+        },
+        {
+          "id": "00031",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4859,
+              "cos_src": -0.077
+            },
+            "IR152": {
+              "cos_tgt": 0.2777,
+              "cos_src": 0.0455
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5674,
+              "cos_src": -0.1011
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6162,
+              "cos_src": 0.1436
+            }
+          }
+        },
+        {
+          "id": "00032",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5448,
+              "cos_src": 0.2507
+            },
+            "IR152": {
+              "cos_tgt": 0.2464,
+              "cos_src": 0.1743
+            },
+            "FaceNet": {
+              "cos_tgt": 0.529,
+              "cos_src": 0.0199
+            },
+            "MobileFace": {
+              "cos_tgt": 0.627,
+              "cos_src": 0.4994
+            }
+          }
+        },
+        {
+          "id": "00033",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.512,
+              "cos_src": 0.1237
+            },
+            "IR152": {
+              "cos_tgt": 0.2764,
+              "cos_src": 0.2183
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6844,
+              "cos_src": -0.0531
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6898,
+              "cos_src": 0.3793
+            }
+          }
+        },
+        {
+          "id": "00034",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5379,
+              "cos_src": 0.1692
+            },
+            "IR152": {
+              "cos_tgt": 0.2496,
+              "cos_src": 0.2103
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6943,
+              "cos_src": -0.0713
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5905,
+              "cos_src": 0.3984
+            }
+          }
+        },
+        {
+          "id": "00035",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5868,
+              "cos_src": 0.3664
+            },
+            "IR152": {
+              "cos_tgt": 0.269,
+              "cos_src": 0.2385
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6665,
+              "cos_src": 0.249
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6413,
+              "cos_src": 0.5106
+            }
+          }
+        },
+        {
+          "id": "00036",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5756,
+              "cos_src": 0.4762
+            },
+            "IR152": {
+              "cos_tgt": 0.2761,
+              "cos_src": 0.4424
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6294,
+              "cos_src": 0.1788
+            },
+            "MobileFace": {
+              "cos_tgt": 0.7251,
+              "cos_src": 0.7004
+            }
+          }
+        },
+        {
+          "id": "00037",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5842,
+              "cos_src": 0.2854
+            },
+            "IR152": {
+              "cos_tgt": 0.4205,
+              "cos_src": 0.3449
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5343,
+              "cos_src": 0.031
+            },
+            "MobileFace": {
+              "cos_tgt": 0.71,
+              "cos_src": 0.4618
+            }
+          }
+        },
+        {
+          "id": "00038",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6079,
+              "cos_src": 0.1003
+            },
+            "IR152": {
+              "cos_tgt": 0.2989,
+              "cos_src": 0.2408
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6904,
+              "cos_src": 0.013
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6052,
+              "cos_src": 0.3274
+            }
+          }
+        },
+        {
+          "id": "00039",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4882,
+              "cos_src": 0.1247
+            },
+            "IR152": {
+              "cos_tgt": 0.2408,
+              "cos_src": 0.2118
+            },
+            "FaceNet": {
+              "cos_tgt": 0.48,
+              "cos_src": -0.149
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5998,
+              "cos_src": 0.4439
+            }
+          }
+        },
+        {
+          "id": "00040",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5246,
+              "cos_src": 0.1688
+            },
+            "IR152": {
+              "cos_tgt": 0.4214,
+              "cos_src": 0.2069
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7605,
+              "cos_src": 0.0693
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5267,
+              "cos_src": 0.4208
+            }
+          }
+        },
+        {
+          "id": "00041",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5063,
+              "cos_src": 0.1595
+            },
+            "IR152": {
+              "cos_tgt": 0.3109,
+              "cos_src": 0.136
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6113,
+              "cos_src": 0.2232
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4797,
+              "cos_src": 0.1989
+            }
+          }
+        },
+        {
+          "id": "00042",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5503,
+              "cos_src": 0.0955
+            },
+            "IR152": {
+              "cos_tgt": 0.3793,
+              "cos_src": 0.0383
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5393,
+              "cos_src": -0.049
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6243,
+              "cos_src": 0.2016
+            }
+          }
+        },
+        {
+          "id": "00043",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.632,
+              "cos_src": 0.1724
+            },
+            "IR152": {
+              "cos_tgt": 0.4913,
+              "cos_src": 0.0379
+            },
+            "FaceNet": {
+              "cos_tgt": 0.712,
+              "cos_src": 0.0974
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6444,
+              "cos_src": 0.3548
+            }
+          }
+        },
+        {
+          "id": "00044",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6042,
+              "cos_src": 0.342
+            },
+            "IR152": {
+              "cos_tgt": 0.274,
+              "cos_src": 0.2479
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6069,
+              "cos_src": 0.1187
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6347,
+              "cos_src": 0.4986
+            }
+          }
+        },
+        {
+          "id": "00045",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6052,
+              "cos_src": 0.0646
+            },
+            "IR152": {
+              "cos_tgt": 0.5289,
+              "cos_src": 0.1512
+            },
+            "FaceNet": {
+              "cos_tgt": 0.7108,
+              "cos_src": -0.1363
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6736,
+              "cos_src": 0.2725
+            }
+          }
+        },
+        {
+          "id": "00046",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4579,
+              "cos_src": 0.1218
+            },
+            "IR152": {
+              "cos_tgt": 0.292,
+              "cos_src": 0.0941
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6003,
+              "cos_src": -0.1275
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4934,
+              "cos_src": 0.3886
+            }
+          }
+        },
+        {
+          "id": "00047",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5688,
+              "cos_src": 0.1985
+            },
+            "IR152": {
+              "cos_tgt": 0.2196,
+              "cos_src": 0.1935
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6937,
+              "cos_src": 0.1684
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5885,
+              "cos_src": 0.2964
+            }
+          }
+        },
+        {
+          "id": "00048",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5497,
+              "cos_src": 0.0996
+            },
+            "IR152": {
+              "cos_tgt": 0.3307,
+              "cos_src": 0.0359
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6084,
+              "cos_src": -0.1518
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5995,
+              "cos_src": 0.2664
+            }
+          }
+        },
+        {
+          "id": "00049",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.496,
+              "cos_src": 0.1396
+            },
+            "IR152": {
+              "cos_tgt": 0.1994,
+              "cos_src": 0.2346
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6112,
+              "cos_src": 0.0421
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5037,
+              "cos_src": 0.4115
+            }
+          }
+        },
+        {
+          "id": "00050",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5624,
+              "cos_src": 0.2103
+            },
+            "IR152": {
+              "cos_tgt": 0.2216,
+              "cos_src": 0.2518
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6651,
+              "cos_src": 0.3471
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6136,
+              "cos_src": 0.4782
+            }
+          }
+        },
+        {
+          "id": "00051",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5788,
+              "cos_src": 0.119
+            },
+            "IR152": {
+              "cos_tgt": 0.3103,
+              "cos_src": 0.1688
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5534,
+              "cos_src": 0.0311
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5413,
+              "cos_src": 0.4227
+            }
+          }
+        },
+        {
+          "id": "00052",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6406,
+              "cos_src": 0.301
+            },
+            "IR152": {
+              "cos_tgt": 0.4346,
+              "cos_src": 0.306
+            },
+            "FaceNet": {
+              "cos_tgt": 0.661,
+              "cos_src": 0.0022
+            },
+            "MobileFace": {
+              "cos_tgt": 0.669,
+              "cos_src": 0.5771
+            }
+          }
+        },
+        {
+          "id": "00053",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4628,
+              "cos_src": 0.3919
+            },
+            "IR152": {
+              "cos_tgt": 0.2026,
+              "cos_src": 0.2231
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4076,
+              "cos_src": 0.0098
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6446,
+              "cos_src": 0.555
+            }
+          }
+        },
+        {
+          "id": "00054",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5554,
+              "cos_src": 0.4534
+            },
+            "IR152": {
+              "cos_tgt": 0.2343,
+              "cos_src": 0.3839
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6489,
+              "cos_src": 0.0923
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6492,
+              "cos_src": 0.5905
+            }
+          }
+        },
+        {
+          "id": "00055",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5024,
+              "cos_src": 0.3648
+            },
+            "IR152": {
+              "cos_tgt": 0.2701,
+              "cos_src": 0.1901
+            },
+            "FaceNet": {
+              "cos_tgt": 0.622,
+              "cos_src": 0.1789
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4617,
+              "cos_src": 0.5389
+            }
+          }
+        },
+        {
+          "id": "00056",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5373,
+              "cos_src": 0.4286
+            },
+            "IR152": {
+              "cos_tgt": 0.1565,
+              "cos_src": 0.2518
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5338,
+              "cos_src": 0.1588
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6206,
+              "cos_src": 0.4986
+            }
+          }
+        },
+        {
+          "id": "00057",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5793,
+              "cos_src": 0.3059
+            },
+            "IR152": {
+              "cos_tgt": 0.3177,
+              "cos_src": 0.3973
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6923,
+              "cos_src": 0.2176
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6564,
+              "cos_src": 0.6255
+            }
+          }
+        },
+        {
+          "id": "00058",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5196,
+              "cos_src": 0.2263
+            },
+            "IR152": {
+              "cos_tgt": 0.1386,
+              "cos_src": 0.1624
+            },
+            "FaceNet": {
+              "cos_tgt": 0.3936,
+              "cos_src": 0.3215
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6285,
+              "cos_src": 0.3643
+            }
+          }
+        },
+        {
+          "id": "00059",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5115,
+              "cos_src": 0.2578
+            },
+            "IR152": {
+              "cos_tgt": 0.4309,
+              "cos_src": 0.2617
+            },
+            "FaceNet": {
+              "cos_tgt": 0.707,
+              "cos_src": -0.0488
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5766,
+              "cos_src": 0.3898
+            }
+          }
+        },
+        {
+          "id": "00060",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6106,
+              "cos_src": 0.3646
+            },
+            "IR152": {
+              "cos_tgt": 0.1614,
+              "cos_src": 0.3006
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6014,
+              "cos_src": 0.0383
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6455,
+              "cos_src": 0.4501
+            }
+          }
+        },
+        {
+          "id": "00061",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5368,
+              "cos_src": 0.3119
+            },
+            "IR152": {
+              "cos_tgt": 0.326,
+              "cos_src": 0.1902
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6002,
+              "cos_src": 0.0475
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5588,
+              "cos_src": 0.5564
+            }
+          }
+        },
+        {
+          "id": "00062",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6406,
+              "cos_src": 0.1556
+            },
+            "IR152": {
+              "cos_tgt": 0.276,
+              "cos_src": 0.3351
+            },
+            "FaceNet": {
+              "cos_tgt": 0.551,
+              "cos_src": 0.046
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5966,
+              "cos_src": 0.2996
+            }
+          }
+        },
+        {
+          "id": "00063",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5599,
+              "cos_src": 0.0849
+            },
+            "IR152": {
+              "cos_tgt": 0.2964,
+              "cos_src": 0.15
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6613,
+              "cos_src": -0.0113
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5802,
+              "cos_src": 0.1436
+            }
+          }
+        },
+        {
+          "id": "00064",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5919,
+              "cos_src": 0.102
+            },
+            "IR152": {
+              "cos_tgt": 0.311,
+              "cos_src": 0.2206
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6177,
+              "cos_src": 0.0007
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6074,
+              "cos_src": 0.3386
+            }
+          }
+        },
+        {
+          "id": "00065",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4833,
+              "cos_src": 0.1381
+            },
+            "IR152": {
+              "cos_tgt": 0.2716,
+              "cos_src": 0.1517
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6152,
+              "cos_src": 0.0128
+            },
+            "MobileFace": {
+              "cos_tgt": 0.547,
+              "cos_src": 0.2144
+            }
+          }
+        },
+        {
+          "id": "00066",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4516,
+              "cos_src": 0.1181
+            },
+            "IR152": {
+              "cos_tgt": 0.1688,
+              "cos_src": 0.1534
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5908,
+              "cos_src": 0.2048
+            },
+            "MobileFace": {
+              "cos_tgt": 0.3999,
+              "cos_src": 0.198
+            }
+          }
+        },
+        {
+          "id": "00067",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5933,
+              "cos_src": 0.3479
+            },
+            "IR152": {
+              "cos_tgt": 0.0771,
+              "cos_src": 0.2724
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5757,
+              "cos_src": 0.1701
+            },
+            "MobileFace": {
+              "cos_tgt": 0.6329,
+              "cos_src": 0.5661
+            }
+          }
+        },
+        {
+          "id": "00068",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.602,
+              "cos_src": 0.2436
+            },
+            "IR152": {
+              "cos_tgt": 0.2913,
+              "cos_src": 0.2425
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6264,
+              "cos_src": 0.2929
+            },
+            "MobileFace": {
+              "cos_tgt": 0.571,
+              "cos_src": 0.3154
+            }
+          }
+        },
+        {
+          "id": "00069",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5908,
+              "cos_src": 0.1
+            },
+            "IR152": {
+              "cos_tgt": 0.2934,
+              "cos_src": 0.0371
+            },
+            "FaceNet": {
+              "cos_tgt": 0.4796,
+              "cos_src": -0.097
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5955,
+              "cos_src": 0.244
+            }
+          }
+        },
+        {
+          "id": "00070",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6093,
+              "cos_src": 0.3752
+            },
+            "IR152": {
+              "cos_tgt": 0.3729,
+              "cos_src": 0.2832
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5779,
+              "cos_src": 0.0628
+            },
+            "MobileFace": {
+              "cos_tgt": 0.637,
+              "cos_src": 0.3853
+            }
+          }
+        },
+        {
+          "id": "00071",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.478,
+              "cos_src": 0.3132
+            },
+            "IR152": {
+              "cos_tgt": 0.2898,
+              "cos_src": 0.258
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5944,
+              "cos_src": 0.2637
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5319,
+              "cos_src": 0.4542
+            }
+          }
+        },
+        {
+          "id": "00072",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4833,
+              "cos_src": 0.1369
+            },
+            "IR152": {
+              "cos_tgt": 0.4947,
+              "cos_src": 0.257
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5085,
+              "cos_src": -0.0795
+            },
+            "MobileFace": {
+              "cos_tgt": 0.609,
+              "cos_src": 0.4962
+            }
+          }
+        },
+        {
+          "id": "00073",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.4422,
+              "cos_src": 0.348
+            },
+            "IR152": {
+              "cos_tgt": 0.1154,
+              "cos_src": 0.5167
+            },
+            "FaceNet": {
+              "cos_tgt": 0.3523,
+              "cos_src": 0.5445
+            },
+            "MobileFace": {
+              "cos_tgt": 0.4669,
+              "cos_src": 0.4704
+            }
+          }
+        },
+        {
+          "id": "00074",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.5141,
+              "cos_src": 0.1003
+            },
+            "IR152": {
+              "cos_tgt": 0.3921,
+              "cos_src": 0.1137
+            },
+            "FaceNet": {
+              "cos_tgt": 0.6966,
+              "cos_src": -0.048
+            },
+            "MobileFace": {
+              "cos_tgt": 0.5618,
+              "cos_src": 0.4263
+            }
+          }
+        },
+        {
+          "id": "00075",
+          "models": {
+            "IRSE50": {
+              "cos_tgt": 0.6648,
+              "cos_src": -0.0226
+            },
+            "IR152": {
+              "cos_tgt": 0.1557,
+              "cos_src": 0.205
+            },
+            "FaceNet": {
+              "cos_tgt": 0.5691,
+              "cos_src": -0.1838
+            },
+            "MobileFace": {
+              "cos_tgt": 0.683,
+              "cos_src": 0.2639
+            }
+          }
+        }
+      ],
+      "quality_vs_src": {
+        "mean_psnr_db": 25.210763095723177,
+        "mean_ssim": 0.7379471557660443
+      }
+    }
+  }
+}
